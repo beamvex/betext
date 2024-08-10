@@ -11,14 +11,14 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
 chrome.runtime.onInstalled.addListener(() => {
     console.log("Extension Installed");
 });
+function changeBackgroundColor() {
+    document.body.style.backgroundColor = "lightblue";
+}
 chrome.action.onClicked.addListener((tab) => __awaiter(void 0, void 0, void 0, function* () {
     if (tab.id) {
         yield chrome.scripting.executeScript({
             target: { tabId: tab.id },
-            function: changeBackgroundColor,
+            func: changeBackgroundColor,
         });
     }
 }));
-function changeBackgroundColor() {
-    document.body.style.backgroundColor = "lightblue";
-}

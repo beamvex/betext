@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (tabs[0].id) {
                 chrome.scripting.executeScript({
                     target: { tabId: tabs[0].id },
-                    function: () => {
+                    func: () => {
                         document.body.style.backgroundColor = "lightgreen";
                     },
                 });
