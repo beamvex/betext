@@ -27,7 +27,6 @@ chrome.action.onClicked.addListener(async (tab) => {
 
 // Listen for when a tab is updated
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-  console.log("got", tab.url);
   if (changeInfo.status === "complete" && /^https?:/.test(tab.url ?? "")) {
     console.log("got", tab.url);
   }
