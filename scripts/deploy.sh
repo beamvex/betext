@@ -1,5 +1,7 @@
 #!/bin/bash
 
+npx tsc
+
 echo "copying"
 mkdir -p /mnt/c/software/betext/
 cp manifest.json /mnt/c/software/betext/
