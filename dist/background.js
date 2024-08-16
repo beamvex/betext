@@ -31,10 +31,25 @@ chrome.action.onClicked.addListener((tab) => __awaiter(void 0, void 0, void 0, f
         });*/
     }
 }));
+// Function to inject script
+function injectScript(tabId) {
+    chrome.scripting.executeScript({
+        target: { tabId: tabId },
+        files: ["dist/content.js"], // Specify the file containing the script to inject
+    }, () => {
+        if (chrome.runtime.lastError) {
+            console.error(chrome.runtime.lastError);
+        }
+        else {
+            console.log("Script injected into tab:", tabId);
+        }
+    });
+}
 // Listen for when a tab is updated
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
     var _a;
     if (changeInfo.status === "complete" && /^https?:/.test((_a = tab.url) !== null && _a !== void 0 ? _a : "")) {
         console.log("got", tab.url);
+        injectScript(tabId);
     }
 });
