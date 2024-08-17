@@ -23,6 +23,10 @@ window.onload = function () {
     // Your code here
     console.log("Page is fully loaded");
     waitForElement("button.rh-back-all", function (button) {
+        const opb = document.getElementsByTagName("ours-price-button");
+        for (let i = 0; i < opb.length; i++) {
+            console.log(opb[i]);
+        }
         // Simulate a click event
         if (button instanceof HTMLButtonElement) {
             button.click();
