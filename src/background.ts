@@ -2,20 +2,16 @@ chrome.runtime.onInstalled.addListener(() => {
   console.log("Extension Installed");
 });
 
-function changeBackgroundColor() {
-  console.log("clicked pal");
-  console.log(chrome);
-  console.log(chrome.tabs);
-  chrome.tabs.create({ url: "https://www.example.com" }, function (tab) {
-    console.log("New tab opened with ID:", tab.id);
-  });
-}
-
 chrome.action.onClicked.addListener(async (tab) => {
   if (tab.id) {
-    chrome.tabs.create({ url: "https://www.example.com" }, function (tab) {
-      console.log("New tab opened with ID:", tab.id);
-    });
+    chrome.tabs.create(
+      {
+        url: "https://www.betfair.com/exchange/plus/en/greyhound-racing-betting-4339",
+      },
+      function (tab) {
+        console.log("New tab opened with ID:", tab.id);
+      }
+    );
 
     /*
     await chrome.scripting.executeScript({
