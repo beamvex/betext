@@ -19,3 +19,29 @@ chrome.runtime.sendMessage({
         },
     },
 });
+window.onload = function () {
+    // Your code here
+    console.log("Page is fully loaded");
+    waitForElement("button.rh-back-all", function (button) {
+        // Simulate a click event
+        if (button instanceof HTMLButtonElement) {
+            button.click();
+        }
+        else {
+            console.log("Button not found");
+        }
+    });
+};
+function waitForElement(selector, callback) {
+    const observer = new MutationObserver((mutations, obs) => {
+        const element = document.querySelector(selector);
+        if (element) {
+            callback(element);
+            obs.disconnect();
+        }
+    });
+    observer.observe(document, {
+        childList: true,
+        subtree: true,
+    });
+}
