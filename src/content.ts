@@ -19,7 +19,7 @@ window.postMessage(
 
 // Injected or Content Script
 chrome.runtime.sendMessage({
-  type: "FROM_PAGE",
+  type: "TO_DEVTOOLS",
 
   message: {
     randomObject: {

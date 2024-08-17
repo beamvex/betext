@@ -47,8 +47,10 @@ function injectScript(tabId) {
 }
 // Listen for when a tab is updated
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-    var _a;
-    if (changeInfo.status === "complete" && /^https?:/.test((_a = tab.url) !== null && _a !== void 0 ? _a : "")) {
+    var _a, _b;
+    if (changeInfo.status === "complete" &&
+        /^https?:/.test((_a = tab.url) !== null && _a !== void 0 ? _a : "") &&
+        /.*betfair.com.*/.test((_b = tab.url) !== null && _b !== void 0 ? _b : "")) {
         console.log("got", tab.url);
         injectScript(tabId);
     }
