@@ -20,5 +20,10 @@ window.postMessage(
 // Injected or Content Script
 chrome.runtime.sendMessage({
   type: "FROM_PAGE",
-  message: "Hello from the page!",
+
+  message: {
+    randomObject: {
+      bits: { one: "two" },
+    },
+  },
 });
