@@ -1,27 +1,9 @@
 // Create a new panel in the DevTools window
 chrome.devtools.panels.create(
-  "My Panel",
+  "BetFair Extension",
   "icons/icon32.png",
   "panel.html",
   function (panel) {
     console.log("Custom panel created.");
-  }
-);
-
-if (document) {
-  document.getElementById("myButton")?.addEventListener("click", () => {
-    console.log("Button clicked!");
-  });
-}
-
-// Example of using the inspected window to get the page title
-chrome.devtools.inspectedWindow.eval(
-  "document.title",
-  (result, isException) => {
-    if (isException) {
-      console.error("Error fetching title:", isException);
-    } else {
-      console.log("Page title is:", result);
-    }
   }
 );

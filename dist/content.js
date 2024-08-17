@@ -5,3 +5,13 @@ console.log("Content script injected on", window.location.href);
 // More complex actions can be performed here
 // Example: Alert the URL of the current page
 console.log("This script is running on: " + window.location.href);
+// injected-script.js
+window.postMessage({
+    greeting: "hello there!",
+    source: "betfair-extension",
+}, "*");
+// Injected or Content Script
+chrome.runtime.sendMessage({
+    type: "FROM_PAGE",
+    message: "Hello from the page!",
+});

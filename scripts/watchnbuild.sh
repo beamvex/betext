@@ -4,7 +4,7 @@
 path_to_watch="./src"
 script_to_run="./scripts/deploy.sh"
 
-inotifywait -m -e create,delete,modify,move "$path_to_watch" |
+inotifywait -m -e create,delete,modify,move "$path_to_watch" *.css *.html *.json |
 while read -r directory events filename; do
     echo "Event detected: $events on $filename"
     echo "Running script..."

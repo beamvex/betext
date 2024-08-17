@@ -53,3 +53,12 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
         injectScript(tabId);
     }
 });
+// Background Script
+chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+    if (request.type === "FROM_PAGE") {
+        chrome.runtime.sendMessage({
+            type: "TO_DEVTOOLS",
+            message: request.message,
+        });
+    }
+});
