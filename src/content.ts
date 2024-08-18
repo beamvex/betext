@@ -66,6 +66,7 @@ function waitForElement(
   timeoutCallback?: () => void,
   timeoutDuration: number = 5000
 ) {
+  const currurl = window.location.href;
   const element = document.querySelector(selector);
 
   if (element) {
@@ -74,10 +75,15 @@ function waitForElement(
   }
 
   const observer = new MutationObserver((mutations, obs) => {
-    const element = document.querySelector(selector);
-    if (element) {
-      timeoutId && clearTimeout(timeoutId);
-      callback(element);
+    if (window.location.href === currurl) {
+      const element = document.querySelector(selector);
+
+      if (element) {
+        timeoutId && clearTimeout(timeoutId);
+        callback(element);
+        obs.disconnect();
+      }
+    } else {
       obs.disconnect();
     }
   });
@@ -85,11 +91,6 @@ function waitForElement(
   observer.observe(document, {
     childList: true,
     subtree: true,
-  });
-
-  window.addEventListener("beforeunload", function (e) {
-    console.log("disconnecting before unload");
-    observer.disconnect();
   });
 
   const timeoutId = timeoutCallback
