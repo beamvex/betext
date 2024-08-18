@@ -62,7 +62,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     console.log("Message received in DevTools panel:", request.message);
 
     if (logContent) {
-      logContent.innerText += JSON.stringify(request) + "\n";
+      logContent.innerText = JSON.stringify(request) + "\n";
     }
   }
 });

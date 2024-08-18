@@ -17,31 +17,32 @@ window.postMessage(
   "*"
 );
 
-// Injected or Content Script
-chrome.runtime.sendMessage({
-  type: "TO_DEVTOOLS",
-
-  message: {
-    randomObject: {
-      bits: { one: "two" },
-    },
-  },
-});
-
 window.onload = function () {
   // Your code here
   console.log("Page is fully loaded");
   waitForElement("button.rh-back-all", function (button) {
     const opb = document.getElementsByClassName("runner-line");
 
+    const message: Record<string, any> = {};
+
     for (let i = 0; i < opb.length; i++) {
+      const runnerData: Record<string, any> = {};
       const runner = opb[i];
+      let runnerName = "unk";
 
       const cells = runner.getElementsByTagName("td");
 
       for (let j = 0; j < cells.length; j++) {
-        console.log(cells[i]);
+        console.log(cells[j]);
+        if (j == 0) {
+          const h3s = cells[j].getElementsByTagName("h3");
+          if (h3s && h3s.length > 0) {
+            runnerName = h3s[0].innerText;
+          }
+        }
       }
+
+      message[runnerName] = runnerData;
     }
 
     // Simulate a click event
@@ -50,6 +51,13 @@ window.onload = function () {
     } else {
       console.log("Button not found");
     }
+
+    // Injected or Content Script
+    chrome.runtime.sendMessage({
+      type: "TO_DEVTOOLS",
+
+      message,
+    });
   });
 };
 
