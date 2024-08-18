@@ -25,37 +25,6 @@ chrome.devtools.inspectedWindow.eval(
   }
 );
 
-// content-script.js
-
-window.addEventListener("message", function (event) {
-  if (logContent) {
-    logContent.innerText += JSON.stringify(event) + "\n";
-  }
-
-  // Only accept messages from the same frame
-  if (event.source !== window) {
-    return;
-  }
-
-  var message = event.data;
-
-  // Only accept messages that we know are ours. Note that this is not foolproof
-  // and the page can easily spoof messages if it wants to.
-  if (
-    typeof message !== "object" ||
-    message === null ||
-    message.source !== "betfair-extension"
-  ) {
-    return;
-  }
-
-  if (logContent) {
-    logContent.innerText += JSON.stringify(message) + "\n";
-  }
-
-  chrome.runtime.sendMessage(message);
-});
-
 // DevTools Script
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.type === "TO_DEVTOOLS") {

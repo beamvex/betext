@@ -6,10 +6,6 @@ console.log("Content script injected on", window.location.href);
 // Example: Alert the URL of the current page
 console.log("This script is running on: " + window.location.href);
 // injected-script.js
-window.postMessage({
-    greeting: "hello there!",
-    source: "betfair-extension",
-}, "*");
 waitForElement("button.rh-back-all", function (button) {
     const opb = document.getElementsByClassName("runner-line");
     const message = {};
@@ -19,7 +15,6 @@ waitForElement("button.rh-back-all", function (button) {
         let runnerName = "unk";
         const cells = runner.getElementsByTagName("td");
         for (let j = 0; j < cells.length; j++) {
-            console.log(cells[j]);
             if (j == 0) {
                 const h3s = cells[j].getElementsByTagName("h3");
                 if (h3s && h3s.length > 0) {
@@ -32,6 +27,7 @@ waitForElement("button.rh-back-all", function (button) {
     // Simulate a click event
     if (button instanceof HTMLButtonElement) {
         button.click();
+        console.log("Button clicked");
     }
     else {
         console.log("Button not found");
@@ -42,6 +38,7 @@ waitForElement("button.rh-back-all", function (button) {
         message,
     });
 }, () => {
+    console.log("timed out");
     chrome.runtime.sendMessage({
         type: "TO_DEVTOOLS",
         message: "timed out",
@@ -53,11 +50,6 @@ function waitForElement(selector, callback, timeoutCallback, timeoutDuration = 5
         callback(element);
         return;
     }
-    const timeoutId = timeoutCallback
-        ? setTimeout(() => {
-            timeoutCallback();
-        }, timeoutDuration)
-        : null;
     const observer = new MutationObserver((mutations, obs) => {
         const element = document.querySelector(selector);
         if (element) {
@@ -70,6 +62,16 @@ function waitForElement(selector, callback, timeoutCallback, timeoutDuration = 5
         childList: true,
         subtree: true,
     });
+    window.addEventListener("beforeunload", function (e) {
+        console.log("disconnecting before unload");
+        observer.disconnect();
+    });
+    const timeoutId = timeoutCallback
+        ? setTimeout(() => {
+            observer.disconnect();
+            timeoutCallback();
+        }, timeoutDuration)
+        : null;
 }
 chrome.runtime.sendMessage({
     type: "TO_DEVTOOLS",

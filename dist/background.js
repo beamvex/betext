@@ -25,11 +25,13 @@ chrome.action.onClicked.addListener((tab) => __awaiter(void 0, void 0, void 0, f
         });*/
     }
 }));
+const injectedTabs = {};
 // Function to inject script
 function injectScript(tabId) {
+    injectedTabs[tabId] = true;
     chrome.scripting.executeScript({
         target: { tabId: tabId },
-        files: ["dist/content.js"], // Specify the file containing the script to inject
+        files: ["dist/content.js"], // Specify the file containing the script to inject,
     }, () => {
         if (chrome.runtime.lastError) {
             console.error(chrome.runtime.lastError);
@@ -45,7 +47,7 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
     if (changeInfo.status === "complete" &&
         /^https?:/.test((_a = tab.url) !== null && _a !== void 0 ? _a : "") &&
         /.*betfair.com.*/.test((_b = tab.url) !== null && _b !== void 0 ? _b : "")) {
-        console.log("got", tab.url);
+        console.log("got", tab.url, tabId);
         injectScript(tabId);
     }
 });

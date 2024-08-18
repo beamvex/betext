@@ -21,12 +21,16 @@ chrome.action.onClicked.addListener(async (tab) => {
   }
 });
 
+const injectedTabs: Record<number, boolean> = {};
+
 // Function to inject script
 function injectScript(tabId: number) {
+  injectedTabs[tabId] = true;
+
   chrome.scripting.executeScript(
     {
       target: { tabId: tabId },
-      files: ["dist/content.js"], // Specify the file containing the script to inject
+      files: ["dist/content.js"], // Specify the file containing the script to inject,
     },
     () => {
       if (chrome.runtime.lastError) {
@@ -45,7 +49,7 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
     /^https?:/.test(tab.url ?? "") &&
     /.*betfair.com.*/.test(tab.url ?? "")
   ) {
-    console.log("got", tab.url);
+    console.log("got", tab.url, tabId);
     injectScript(tabId);
   }
 });
