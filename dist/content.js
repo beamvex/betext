@@ -10,46 +10,58 @@ window.postMessage({
     greeting: "hello there!",
     source: "betfair-extension",
 }, "*");
-window.onload = function () {
-    // Your code here
-    console.log("Page is fully loaded");
-    waitForElement("button.rh-back-all", function (button) {
-        const opb = document.getElementsByClassName("runner-line");
-        const message = {};
-        for (let i = 0; i < opb.length; i++) {
-            const runnerData = {};
-            const runner = opb[i];
-            let runnerName = "unk";
-            const cells = runner.getElementsByTagName("td");
-            for (let j = 0; j < cells.length; j++) {
-                console.log(cells[j]);
-                if (j == 0) {
-                    const h3s = cells[j].getElementsByTagName("h3");
-                    if (h3s && h3s.length > 0) {
-                        runnerName = h3s[0].innerText;
-                    }
+waitForElement("button.rh-back-all", function (button) {
+    const opb = document.getElementsByClassName("runner-line");
+    const message = {};
+    for (let i = 0; i < opb.length; i++) {
+        const runnerData = {};
+        const runner = opb[i];
+        let runnerName = "unk";
+        const cells = runner.getElementsByTagName("td");
+        for (let j = 0; j < cells.length; j++) {
+            console.log(cells[j]);
+            if (j == 0) {
+                const h3s = cells[j].getElementsByTagName("h3");
+                if (h3s && h3s.length > 0) {
+                    runnerName = h3s[0].innerText;
                 }
             }
-            message[runnerName] = runnerData;
         }
-        // Simulate a click event
-        if (button instanceof HTMLButtonElement) {
-            button.click();
-        }
-        else {
-            console.log("Button not found");
-        }
-        // Injected or Content Script
-        chrome.runtime.sendMessage({
-            type: "TO_DEVTOOLS",
-            message,
-        });
+        message[runnerName] = runnerData;
+    }
+    // Simulate a click event
+    if (button instanceof HTMLButtonElement) {
+        button.click();
+    }
+    else {
+        console.log("Button not found");
+    }
+    // Injected or Content Script
+    chrome.runtime.sendMessage({
+        type: "TO_DEVTOOLS",
+        message,
     });
-};
-function waitForElement(selector, callback) {
+}, () => {
+    chrome.runtime.sendMessage({
+        type: "TO_DEVTOOLS",
+        message: "timed out",
+    });
+});
+function waitForElement(selector, callback, timeoutCallback, timeoutDuration = 5000) {
+    const element = document.querySelector(selector);
+    if (element) {
+        callback(element);
+        return;
+    }
+    const timeoutId = timeoutCallback
+        ? setTimeout(() => {
+            timeoutCallback();
+        }, timeoutDuration)
+        : null;
     const observer = new MutationObserver((mutations, obs) => {
         const element = document.querySelector(selector);
         if (element) {
+            timeoutId && clearTimeout(timeoutId);
             callback(element);
             obs.disconnect();
         }
@@ -59,3 +71,7 @@ function waitForElement(selector, callback) {
         subtree: true,
     });
 }
+chrome.runtime.sendMessage({
+    type: "TO_DEVTOOLS",
+    message: "running on page " + window.location.href,
+});

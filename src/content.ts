@@ -17,10 +17,9 @@ window.postMessage(
   "*"
 );
 
-window.onload = function () {
-  // Your code here
-  console.log("Page is fully loaded");
-  waitForElement("button.rh-back-all", function (button) {
+waitForElement(
+  "button.rh-back-all",
+  function (button) {
     const opb = document.getElementsByClassName("runner-line");
 
     const message: Record<string, any> = {};
@@ -58,16 +57,39 @@ window.onload = function () {
 
       message,
     });
-  });
-};
+  },
+  () => {
+    chrome.runtime.sendMessage({
+      type: "TO_DEVTOOLS",
+
+      message: "timed out",
+    });
+  }
+);
 
 function waitForElement(
   selector: string,
-  callback: (element: Element) => void
+  callback: (element: Element) => void,
+  timeoutCallback?: () => void,
+  timeoutDuration: number = 5000
 ) {
+  const element = document.querySelector(selector);
+
+  if (element) {
+    callback(element);
+    return;
+  }
+
+  const timeoutId = timeoutCallback
+    ? setTimeout(() => {
+        timeoutCallback();
+      }, timeoutDuration)
+    : null;
+
   const observer = new MutationObserver((mutations, obs) => {
     const element = document.querySelector(selector);
     if (element) {
+      timeoutId && clearTimeout(timeoutId);
       callback(element);
       obs.disconnect();
     }
@@ -78,3 +100,9 @@ function waitForElement(
     subtree: true,
   });
 }
+
+chrome.runtime.sendMessage({
+  type: "TO_DEVTOOLS",
+
+  message: "running on page " + window.location.href,
+});
