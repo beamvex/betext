@@ -1,4 +1,7 @@
 "use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const scrapetools_1 = require("./scrapetools");
+const utils_1 = require("./utils");
 console.log("Content script loaded");
 // Code to be executed on the page
 console.log("Content script injected on", window.location.href);
@@ -6,24 +9,9 @@ console.log("Content script injected on", window.location.href);
 // Example: Alert the URL of the current page
 console.log("This script is running on: " + window.location.href);
 // injected-script.js
-waitForElement("button.rh-back-all", function (button) {
+(0, utils_1.waitForElement)("button.rh-back-all", function (button) {
     const opb = document.getElementsByClassName("runner-line");
-    const message = {};
-    for (let i = 0; i < opb.length; i++) {
-        const runnerData = {};
-        const runner = opb[i];
-        let runnerName = "unk";
-        const cells = runner.getElementsByTagName("td");
-        for (let j = 0; j < cells.length; j++) {
-            if (j == 0) {
-                const h3s = cells[j].getElementsByTagName("h3");
-                if (h3s && h3s.length > 0) {
-                    runnerName = h3s[0].innerText;
-                }
-            }
-        }
-        message[runnerName] = runnerData;
-    }
+    const message = (0, scrapetools_1.getBetData)(opb);
     // Simulate a click event
     if (button instanceof HTMLButtonElement) {
         button.click();
@@ -44,37 +32,6 @@ waitForElement("button.rh-back-all", function (button) {
         message: "timed out",
     });
 });
-function waitForElement(selector, callback, timeoutCallback, timeoutDuration = 5000) {
-    const currurl = window.location.href;
-    const element = document.querySelector(selector);
-    if (element) {
-        callback(element);
-        return;
-    }
-    const observer = new MutationObserver((mutations, obs) => {
-        if (window.location.href === currurl) {
-            const element = document.querySelector(selector);
-            if (element) {
-                timeoutId && clearTimeout(timeoutId);
-                callback(element);
-                obs.disconnect();
-            }
-        }
-        else {
-            obs.disconnect();
-        }
-    });
-    observer.observe(document, {
-        childList: true,
-        subtree: true,
-    });
-    const timeoutId = timeoutCallback
-        ? setTimeout(() => {
-            observer.disconnect();
-            timeoutCallback();
-        }, timeoutDuration)
-        : null;
-}
 chrome.runtime.sendMessage({
     type: "TO_DEVTOOLS",
     message: "running on page " + window.location.href,

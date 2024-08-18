@@ -1,3 +1,6 @@
+import { getBetData } from "./scrapetools";
+import { waitForElement } from "./utils";
+
 console.log("Content script loaded");
 
 // Code to be executed on the page
@@ -14,26 +17,7 @@ waitForElement(
   function (button) {
     const opb = document.getElementsByClassName("runner-line");
 
-    const message: Record<string, any> = {};
-
-    for (let i = 0; i < opb.length; i++) {
-      const runnerData: Record<string, any> = {};
-      const runner = opb[i];
-      let runnerName = "unk";
-
-      const cells = runner.getElementsByTagName("td");
-
-      for (let j = 0; j < cells.length; j++) {
-        if (j == 0) {
-          const h3s = cells[j].getElementsByTagName("h3");
-          if (h3s && h3s.length > 0) {
-            runnerName = h3s[0].innerText;
-          }
-        }
-      }
-
-      message[runnerName] = runnerData;
-    }
+    const message = getBetData(opb);
 
     // Simulate a click event
     if (button instanceof HTMLButtonElement) {
@@ -59,47 +43,6 @@ waitForElement(
     });
   }
 );
-
-function waitForElement(
-  selector: string,
-  callback: (element: Element) => void,
-  timeoutCallback?: () => void,
-  timeoutDuration: number = 5000
-) {
-  const currurl = window.location.href;
-  const element = document.querySelector(selector);
-
-  if (element) {
-    callback(element);
-    return;
-  }
-
-  const observer = new MutationObserver((mutations, obs) => {
-    if (window.location.href === currurl) {
-      const element = document.querySelector(selector);
-
-      if (element) {
-        timeoutId && clearTimeout(timeoutId);
-        callback(element);
-        obs.disconnect();
-      }
-    } else {
-      obs.disconnect();
-    }
-  });
-
-  observer.observe(document, {
-    childList: true,
-    subtree: true,
-  });
-
-  const timeoutId = timeoutCallback
-    ? setTimeout(() => {
-        observer.disconnect();
-        timeoutCallback();
-      }, timeoutDuration)
-    : null;
-}
 
 chrome.runtime.sendMessage({
   type: "TO_DEVTOOLS",
