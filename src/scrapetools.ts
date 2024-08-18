@@ -1,12 +1,14 @@
-export function getBetData(
-  opb: HTMLCollectionOf<Element>
-): Record<string, any> {
-  const message: Record<string, any> = {};
+import { IPrice, IRace, IRunner } from "./interface";
+
+export function getBetData(opb: HTMLCollectionOf<Element>): IRace {
+  const message: IRace = { runners: {}, raceName: "" };
 
   for (let i = 0; i < opb.length; i++) {
-    const runnerData: Record<string, any> = {};
     const runner = opb[i];
     let runnerName = "unk";
+    const back: IPrice = { odds: 0, size: 0, pct: 0 };
+    const lay: IPrice = { odds: 0, size: 0, pct: 0 };
+    const runnerData: IRunner = { backPrice: back, layPrice: lay };
 
     const cells = runner.getElementsByTagName("td");
 
@@ -16,10 +18,15 @@ export function getBetData(
         if (h3s && h3s.length > 0) {
           runnerName = h3s[0].innerText;
         }
+      } else if (j == 2) {
+        const lables = cells[j].getElementsByTagName("label");
+        if (lables && lables.length > 0) {
+          back.odds = Number(lables[0].innerText);
+        }
       }
     }
 
-    message[runnerName] = runnerData;
+    message.runners[runnerName] = runnerData;
   }
   return message;
 }

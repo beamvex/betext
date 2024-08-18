@@ -2,11 +2,13 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getBetData = getBetData;
 function getBetData(opb) {
-    const message = {};
+    const message = { runners: {}, raceName: "" };
     for (let i = 0; i < opb.length; i++) {
-        const runnerData = {};
         const runner = opb[i];
         let runnerName = "unk";
+        const back = { odds: 0, size: 0, pct: 0 };
+        const lay = { odds: 0, size: 0, pct: 0 };
+        const runnerData = { backPrice: back, layPrice: lay };
         const cells = runner.getElementsByTagName("td");
         for (let j = 0; j < cells.length; j++) {
             if (j == 0) {
@@ -15,8 +17,14 @@ function getBetData(opb) {
                     runnerName = h3s[0].innerText;
                 }
             }
+            else if (j == 2) {
+                const lables = cells[j].getElementsByTagName("label");
+                if (lables && lables.length > 0) {
+                    back.odds = Number(lables[0].innerText);
+                }
+            }
         }
-        message[runnerName] = runnerData;
+        message.runners[runnerName] = runnerData;
     }
     return message;
 }
