@@ -61,6 +61,15 @@ function waitForElement(
     : null;
 }
 
+function getPriceData(
+  labels: HTMLCollectionOf<HTMLLabelElement>,
+  price: IPrice
+): void {
+  price.odds = Number(labels[0].innerText);
+  price.size = Number(labels[1].innerText.substring(1));
+  price.pct = 100 / price.odds;
+}
+
 function getBetData(opb: HTMLCollectionOf<Element>): IRace {
   const message: IRace = { runners: {}, raceName: "" };
 
@@ -82,9 +91,12 @@ function getBetData(opb: HTMLCollectionOf<Element>): IRace {
       } else if (j == 2) {
         const labels = cells[j].getElementsByTagName("label");
         if (labels && labels.length > 0) {
-          back.odds = Number(labels[0].innerText);
-          back.size = Number(labels[1].innerText.substring(1));
-          back.pct = 100 / back.odds;
+          getPriceData(labels, back);
+        }
+      } else if (j == 3) {
+        const labels = cells[j].getElementsByTagName("label");
+        if (labels && labels.length > 0) {
+          getPriceData(labels, lay);
         }
       }
     }

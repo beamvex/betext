@@ -36,6 +36,11 @@ function waitForElement(selector, callback, timeoutCallback, timeoutDuration = 5
         }, timeoutDuration)
         : null;
 }
+function getPriceData(labels, price) {
+    price.odds = Number(labels[0].innerText);
+    price.size = Number(labels[1].innerText.substring(1));
+    price.pct = 100 / price.odds;
+}
 function getBetData(opb) {
     const message = { runners: {}, raceName: "" };
     for (let i = 0; i < opb.length; i++) {
@@ -55,9 +60,13 @@ function getBetData(opb) {
             else if (j == 2) {
                 const labels = cells[j].getElementsByTagName("label");
                 if (labels && labels.length > 0) {
-                    back.odds = Number(labels[0].innerText);
-                    back.size = Number(labels[1].innerText.substring(1));
-                    back.pct = 100 / back.odds;
+                    getPriceData(labels, back);
+                }
+            }
+            else if (j == 3) {
+                const labels = cells[j].getElementsByTagName("label");
+                if (labels && labels.length > 0) {
+                    getPriceData(labels, lay);
                 }
             }
         }
