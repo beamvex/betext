@@ -1,7 +1,65 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-const scrapetools_1 = require("./scrapetools");
-const utils_1 = require("./utils");
+exports.waitForElement = waitForElement;
+exports.getBetData = getBetData;
+function waitForElement(selector, callback, timeoutCallback, timeoutDuration = 5000) {
+    const currurl = window.location.href;
+    const element = document.querySelector(selector);
+    if (element) {
+        callback(element);
+        return;
+    }
+    const observer = new MutationObserver((mutations, obs) => {
+        if (window.location.href === currurl) {
+            const element = document.querySelector(selector);
+            if (element) {
+                timeoutId && clearTimeout(timeoutId);
+                callback(element);
+                obs.disconnect();
+            }
+        }
+        else {
+            obs.disconnect();
+        }
+    });
+    observer.observe(document, {
+        childList: true,
+        subtree: true,
+    });
+    const timeoutId = timeoutCallback
+        ? setTimeout(() => {
+            observer.disconnect();
+            timeoutCallback();
+        }, timeoutDuration)
+        : null;
+}
+function getBetData(opb) {
+    const message = { runners: {}, raceName: "" };
+    for (let i = 0; i < opb.length; i++) {
+        const runner = opb[i];
+        let runnerName = "unk";
+        const back = { odds: 0, size: 0, pct: 0 };
+        const lay = { odds: 0, size: 0, pct: 0 };
+        const runnerData = { backPrice: back, layPrice: lay };
+        const cells = runner.getElementsByTagName("td");
+        for (let j = 0; j < cells.length; j++) {
+            if (j == 0) {
+                const h3s = cells[j].getElementsByTagName("h3");
+                if (h3s && h3s.length > 0) {
+                    runnerName = h3s[0].innerText;
+                }
+            }
+            else if (j == 2) {
+                const lables = cells[j].getElementsByTagName("label");
+                if (lables && lables.length > 0) {
+                    back.odds = Number(lables[0].innerText);
+                }
+            }
+        }
+        message.runners[runnerName] = runnerData;
+    }
+    return message;
+}
 console.log("Content script loaded");
 // Code to be executed on the page
 console.log("Content script injected on", window.location.href);
@@ -9,9 +67,9 @@ console.log("Content script injected on", window.location.href);
 // Example: Alert the URL of the current page
 console.log("This script is running on: " + window.location.href);
 // injected-script.js
-(0, utils_1.waitForElement)("button.rh-back-all", function (button) {
+waitForElement("button.rh-back-all", function (button) {
     const opb = document.getElementsByClassName("runner-line");
-    const message = (0, scrapetools_1.getBetData)(opb);
+    const message = getBetData(opb);
     // Simulate a click event
     if (button instanceof HTMLButtonElement) {
         button.click();
