@@ -1,20 +1,20 @@
-export interface IPrice {
+interface IPrice {
   size: number;
   odds: number;
   pct: number;
 }
 
-export interface IRunner {
+interface IRunner {
   backPrice: IPrice;
   layPrice: IPrice;
 }
 
-export interface IRace {
+interface IRace {
   runners: Record<string, IRunner>;
   raceName: string;
 }
 
-export function waitForElement(
+function waitForElement(
   selector: string,
   callback: (element: Element) => void,
   timeoutCallback?: () => void,
@@ -22,6 +22,7 @@ export function waitForElement(
 ) {
   const currurl = window.location.href;
   const element = document.querySelector(selector);
+  let fired = false;
 
   if (element) {
     callback(element);
@@ -33,6 +34,7 @@ export function waitForElement(
       const element = document.querySelector(selector);
 
       if (element) {
+        fired = true;
         timeoutId && clearTimeout(timeoutId);
         callback(element);
         obs.disconnect();
@@ -49,13 +51,17 @@ export function waitForElement(
 
   const timeoutId = timeoutCallback
     ? setTimeout(() => {
-        observer.disconnect();
-        timeoutCallback();
+        if (window.location.href === currurl) {
+          if (!fired) {
+            observer.disconnect();
+            timeoutCallback();
+          }
+        }
       }, timeoutDuration)
     : null;
 }
 
-export function getBetData(opb: HTMLCollectionOf<Element>): IRace {
+function getBetData(opb: HTMLCollectionOf<Element>): IRace {
   const message: IRace = { runners: {}, raceName: "" };
 
   for (let i = 0; i < opb.length; i++) {
@@ -74,9 +80,11 @@ export function getBetData(opb: HTMLCollectionOf<Element>): IRace {
           runnerName = h3s[0].innerText;
         }
       } else if (j == 2) {
-        const lables = cells[j].getElementsByTagName("label");
-        if (lables && lables.length > 0) {
-          back.odds = Number(lables[0].innerText);
+        const labels = cells[j].getElementsByTagName("label");
+        if (labels && labels.length > 0) {
+          back.odds = Number(labels[0].innerText);
+          back.size = Number(labels[1].innerText.substring(1));
+          back.pct = 100 / back.odds;
         }
       }
     }

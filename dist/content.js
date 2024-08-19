@@ -1,10 +1,8 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.waitForElement = waitForElement;
-exports.getBetData = getBetData;
 function waitForElement(selector, callback, timeoutCallback, timeoutDuration = 5000) {
     const currurl = window.location.href;
     const element = document.querySelector(selector);
+    let fired = false;
     if (element) {
         callback(element);
         return;
@@ -13,6 +11,7 @@ function waitForElement(selector, callback, timeoutCallback, timeoutDuration = 5
         if (window.location.href === currurl) {
             const element = document.querySelector(selector);
             if (element) {
+                fired = true;
                 timeoutId && clearTimeout(timeoutId);
                 callback(element);
                 obs.disconnect();
@@ -28,8 +27,12 @@ function waitForElement(selector, callback, timeoutCallback, timeoutDuration = 5
     });
     const timeoutId = timeoutCallback
         ? setTimeout(() => {
-            observer.disconnect();
-            timeoutCallback();
+            if (window.location.href === currurl) {
+                if (!fired) {
+                    observer.disconnect();
+                    timeoutCallback();
+                }
+            }
         }, timeoutDuration)
         : null;
 }
@@ -50,9 +53,11 @@ function getBetData(opb) {
                 }
             }
             else if (j == 2) {
-                const lables = cells[j].getElementsByTagName("label");
-                if (lables && lables.length > 0) {
-                    back.odds = Number(lables[0].innerText);
+                const labels = cells[j].getElementsByTagName("label");
+                if (labels && labels.length > 0) {
+                    back.odds = Number(labels[0].innerText);
+                    back.size = Number(labels[1].innerText.substring(1));
+                    back.pct = 100 / back.odds;
                 }
             }
         }
