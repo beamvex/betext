@@ -7,6 +7,7 @@ interface IPrice {
 interface IRunner {
   backPrice: IPrice;
   layPrice: IPrice;
+  backPressed: boolean;
 }
 
 interface IRace {
@@ -78,7 +79,11 @@ function getBetData(opb: HTMLCollectionOf<Element>): IRace {
     let runnerName = "unk";
     const back: IPrice = { odds: 0, size: 0, pct: 0 };
     const lay: IPrice = { odds: 0, size: 0, pct: 0 };
-    const runnerData: IRunner = { backPrice: back, layPrice: lay };
+    const runnerData: IRunner = {
+      backPrice: back,
+      layPrice: lay,
+      backPressed: false,
+    };
 
     const cells = runner.getElementsByTagName("td");
 
@@ -88,12 +93,19 @@ function getBetData(opb: HTMLCollectionOf<Element>): IRace {
         if (h3s && h3s.length > 0) {
           runnerName = h3s[0].innerText;
         }
-      } else if (j == 2) {
+      } else if (j == 3) {
         const labels = cells[j].getElementsByTagName("label");
         if (labels && labels.length > 0) {
           getPriceData(labels, back);
         }
-      } else if (j == 3) {
+        const buttons = cells[j].getElementsByTagName("button");
+
+        if (buttons && buttons.length > 0) {
+          const pressed = buttons[0].getAttribute("is-pressed");
+          console.log("pressed", buttons[0]);
+          runnerData.backPressed = pressed === "true";
+        }
+      } else if (j == 4) {
         const labels = cells[j].getElementsByTagName("label");
         if (labels && labels.length > 0) {
           getPriceData(labels, lay);
@@ -121,16 +133,55 @@ waitForElement(
   "button.rh-back-all",
   function (button) {
     const opb = document.getElementsByClassName("runner-line");
+    let message = getBetData(opb);
 
-    const message = getBetData(opb);
+    let pressButton = false;
+
+    Object.keys(message.runners).map((runner) => {
+      if (!message.runners[runner].backPressed) {
+        pressButton = true;
+      }
+    });
 
     // Simulate a click event
     if (button instanceof HTMLButtonElement) {
-      button.click();
-      console.log("Button clicked");
+      if (pressButton) {
+        button.click();
+        console.log("Button clicked");
+      }
     } else {
       console.log("Button not found");
     }
+
+    message = getBetData(opb);
+
+    pressButton = false;
+
+    Object.keys(message.runners).map((runner) => {
+      if (!message.runners[runner].backPressed) {
+        pressButton = true;
+      }
+    });
+
+    // Simulate a click event
+    if (button instanceof HTMLButtonElement) {
+      if (pressButton) {
+        button.click();
+        console.log("Button clicked");
+      }
+    } else {
+      console.log("Button not found");
+    }
+
+    message = getBetData(opb);
+
+    pressButton = false;
+
+    Object.keys(message.runners).map((runner) => {
+      if (!message.runners[runner].backPressed) {
+        pressButton = true;
+      }
+    });
 
     // Injected or Content Script
     chrome.runtime.sendMessage({

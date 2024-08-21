@@ -48,7 +48,11 @@ function getBetData(opb) {
         let runnerName = "unk";
         const back = { odds: 0, size: 0, pct: 0 };
         const lay = { odds: 0, size: 0, pct: 0 };
-        const runnerData = { backPrice: back, layPrice: lay };
+        const runnerData = {
+            backPrice: back,
+            layPrice: lay,
+            backPressed: false,
+        };
         const cells = runner.getElementsByTagName("td");
         for (let j = 0; j < cells.length; j++) {
             if (j == 0) {
@@ -57,13 +61,19 @@ function getBetData(opb) {
                     runnerName = h3s[0].innerText;
                 }
             }
-            else if (j == 2) {
+            else if (j == 3) {
                 const labels = cells[j].getElementsByTagName("label");
                 if (labels && labels.length > 0) {
                     getPriceData(labels, back);
                 }
+                const buttons = cells[j].getElementsByTagName("button");
+                if (buttons && buttons.length > 0) {
+                    const pressed = buttons[0].getAttribute("is-pressed");
+                    console.log("pressed", buttons[0]);
+                    runnerData.backPressed = pressed === "true";
+                }
             }
-            else if (j == 3) {
+            else if (j == 4) {
                 const labels = cells[j].getElementsByTagName("label");
                 if (labels && labels.length > 0) {
                     getPriceData(labels, lay);
@@ -83,15 +93,47 @@ console.log("This script is running on: " + window.location.href);
 // injected-script.js
 waitForElement("button.rh-back-all", function (button) {
     const opb = document.getElementsByClassName("runner-line");
-    const message = getBetData(opb);
+    let message = getBetData(opb);
+    let pressButton = false;
+    Object.keys(message.runners).map((runner) => {
+        if (!message.runners[runner].backPressed) {
+            pressButton = true;
+        }
+    });
     // Simulate a click event
     if (button instanceof HTMLButtonElement) {
-        button.click();
-        console.log("Button clicked");
+        if (pressButton) {
+            button.click();
+            console.log("Button clicked");
+        }
     }
     else {
         console.log("Button not found");
     }
+    message = getBetData(opb);
+    pressButton = false;
+    Object.keys(message.runners).map((runner) => {
+        if (!message.runners[runner].backPressed) {
+            pressButton = true;
+        }
+    });
+    // Simulate a click event
+    if (button instanceof HTMLButtonElement) {
+        if (pressButton) {
+            button.click();
+            console.log("Button clicked");
+        }
+    }
+    else {
+        console.log("Button not found");
+    }
+    message = getBetData(opb);
+    pressButton = false;
+    Object.keys(message.runners).map((runner) => {
+        if (!message.runners[runner].backPressed) {
+            pressButton = true;
+        }
+    });
     // Injected or Content Script
     chrome.runtime.sendMessage({
         type: "TO_DEVTOOLS",
