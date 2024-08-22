@@ -1,0 +1,47 @@
+/* Base table styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+/* Level 0 (top-level) table styles */
+.table-level-0 {
+    border: 2px solid #333;
+}
+
+.table-level-0 th,
+.table-level-0 td {
+    border: 1px solid #333;
+    padding: 8px;
+    text-align: left;
+    background-color: #f9f9f9;
+}
+
+/* Level 1 (first nested) table styles */
+.table-level-1 {
+    border: 2px solid #666;
+}
+
+.table-level-1 th,
+.table-level-1 td {
+    border: 1px solid #666;
+    padding: 6px;
+    text-align: left;
+    background-color: #f0f0f0;
+}
+
+/* Level 2 (second nested) table styles */
+.table-level-2 {
+    border: 2px solid #999;
+}
+
+.table-level-2 th,
+.table-level-2 td {
+    border: 1px solid #999;
+    padding: 4px;
+    text-align: left;
+    background-color: #e9e9e9;
+}
+
+/* You can add more levels as needed */
