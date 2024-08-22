@@ -28,7 +28,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         console.log("Message received in DevTools panel:", request.message);
         if (logContent) {
             // Create or replace the table inside the div with id 'tableContainer'
-            jsonToTable(request, "log-content");
+            jsonToTable(request.message, "log-content");
         }
     }
 });

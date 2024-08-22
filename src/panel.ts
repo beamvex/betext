@@ -32,7 +32,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
     if (logContent) {
       // Create or replace the table inside the div with id 'tableContainer'
-      jsonToTable(request, "log-content");
+      jsonToTable(request.message, "log-content");
     }
   }
 });
