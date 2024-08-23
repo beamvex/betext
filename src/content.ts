@@ -129,6 +129,26 @@ console.log("This script is running on: " + window.location.href);
 
 // injected-script.js
 
+function timerLoop() {
+  const opb = document.getElementsByClassName("runner-line");
+
+  const message = getBetData(opb);
+
+  sendBetData(message);
+
+  setTimeout(() => {
+    timerLoop();
+  }, 1000);
+}
+
+function sendBetData(message: IRace) {
+  // Injected or Content Script
+  chrome.runtime.sendMessage({
+    type: "RACING_DATA",
+    message,
+  });
+}
+
 waitForElement(
   "button.rh-back-all",
   function (button) {
@@ -173,22 +193,7 @@ waitForElement(
       console.log("Button not found");
     }
 
-    message = getBetData(opb);
-
-    pressButton = false;
-
-    Object.keys(message.runners).map((runner) => {
-      if (!message.runners[runner].backPressed) {
-        pressButton = true;
-      }
-    });
-
-    // Injected or Content Script
-    chrome.runtime.sendMessage({
-      type: "RACING_DATA",
-
-      message,
-    });
+    timerLoop();
   },
   () => {
     console.log("timed out");

@@ -32,7 +32,14 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
     if (logContent) {
       // Create or replace the table inside the div with id 'tableContainer'
-      jsonToTable(request.message.runners, "log-content");
+      jsonToTable(
+        request.message.runners,
+        "log-content",
+        0,
+        (key) => key !== "size" && key !== "backPressed",
+        (key, value) =>
+          key === "pct" ? `${value.toFixed(2)}%` : value.toString()
+      );
     }
   }
 });
@@ -40,7 +47,9 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 function jsonToTable(
   json: any,
   divId: string | HTMLDivElement,
-  level: number = 0
+  level: number = 0,
+  filterCallback?: (key: string, value: any) => boolean,
+  formatCallback?: (key: string, value: any) => string
 ): void {
   const targetDiv =
     typeof divId === "string" ? document.getElementById(divId) : divId;
@@ -56,28 +65,37 @@ function jsonToTable(
   const table = document.createElement("table");
   table.classList.add(`table-level-${level}`);
 
-  // Helper function to create table rows with headers on the left
+  const tbody = document.createElement("tbody");
+
   function createRowWithHeadersOnLeft(
     item: any,
     headers: string[],
     tbody: HTMLTableSectionElement
   ) {
     headers.forEach((header) => {
+      const value = item[header];
+
+      if (filterCallback && !filterCallback(header, value)) {
+        return;
+      }
+
       const row = document.createElement("tr");
       const th = document.createElement("th");
       th.textContent = header;
       row.appendChild(th);
 
       const td = document.createElement("td");
-      const value = item[header];
 
       if (value && typeof value === "object" && !Array.isArray(value)) {
-        // If the value is a nested object, recursively create a nested table
         const nested = document.createElement("div");
         td.appendChild(nested);
-        jsonToTable(value, nested, level + 1);
+        jsonToTable(value, nested, level + 1, filterCallback, formatCallback);
       } else {
-        td.textContent = value ? value.toString() : "";
+        td.textContent = formatCallback
+          ? formatCallback(header, value)
+          : value
+          ? value.toString()
+          : "";
       }
 
       row.appendChild(td);
@@ -85,18 +103,69 @@ function jsonToTable(
     });
   }
 
-  const tbody = document.createElement("tbody");
+  function createRowWithHeadersOnTop(
+    item: any,
+    headers: string[],
+    tbody: HTMLTableSectionElement
+  ) {
+    const headerRow = document.createElement("tr");
+    const dataRow = document.createElement("tr");
 
-  // Check if json is an array and has at least one element
-  if (Array.isArray(json) && json.length > 0) {
-    json.forEach((item: any) => {
-      const headers = Object.keys(item);
-      createRowWithHeadersOnLeft(item, headers, tbody);
+    headers.forEach((header) => {
+      const value = item[header];
+
+      if (filterCallback && !filterCallback(header, value)) {
+        return;
+      }
+
+      const th = document.createElement("th");
+      th.textContent = header;
+      headerRow.appendChild(th);
+
+      const td = document.createElement("td");
+
+      if (value && typeof value === "object" && !Array.isArray(value)) {
+        const nested = document.createElement("div");
+        td.appendChild(nested);
+        jsonToTable(value, nested, level + 1, filterCallback, formatCallback);
+      } else {
+        td.textContent = formatCallback
+          ? formatCallback(header, value)
+          : value
+          ? value.toString()
+          : "";
+      }
+
+      dataRow.appendChild(td);
     });
+
+    tbody.appendChild(headerRow);
+    tbody.appendChild(dataRow);
+  }
+
+  const headers =
+    Array.isArray(json) && json.length > 0
+      ? Object.keys(json[0])
+      : Object.keys(json);
+
+  if (level % 2 === 0) {
+    // Level is even: headers on the left
+    if (Array.isArray(json)) {
+      json.forEach((item: any) =>
+        createRowWithHeadersOnLeft(item, Object.keys(item), tbody)
+      );
+    } else {
+      createRowWithHeadersOnLeft(json, headers, tbody);
+    }
   } else {
-    // If JSON is not an array or is empty, create a simple table
-    const headers = Object.keys(json);
-    createRowWithHeadersOnLeft(json, headers, tbody);
+    // Level is odd: headers on the top
+    if (Array.isArray(json)) {
+      json.forEach((item: any) =>
+        createRowWithHeadersOnTop(item, Object.keys(item), tbody)
+      );
+    } else {
+      createRowWithHeadersOnTop(json, headers, tbody);
+    }
   }
 
   table.appendChild(tbody);
