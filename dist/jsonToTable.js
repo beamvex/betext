@@ -78,4 +78,42 @@
     table.appendChild(tbody);
     targetDiv.appendChild(table);
   }
+  function simpleJsonToTable(jsonArray, divId, filterCallback, formatCallback) {
+    const targetDiv = typeof divId === "string" ? document.getElementById(divId) : divId;
+    if (!targetDiv) {
+      console.error(`Div with id "${divId}" not found.`);
+      return;
+    }
+    targetDiv.innerHTML = "";
+    const table = document.createElement("table");
+    const thead = document.createElement("thead");
+    const tbody = document.createElement("tbody");
+    if (jsonArray.length === 0) {
+      targetDiv.appendChild(table);
+      return;
+    }
+    const headers = Object.keys(jsonArray[0]).filter(
+      (key) => !filterCallback || filterCallback(key, jsonArray[0][key])
+    );
+    const headerRow = document.createElement("tr");
+    headers.forEach((header) => {
+      const th = document.createElement("th");
+      th.textContent = header;
+      headerRow.appendChild(th);
+    });
+    thead.appendChild(headerRow);
+    jsonArray.forEach((item) => {
+      const row = document.createElement("tr");
+      headers.forEach((header) => {
+        const td = document.createElement("td");
+        const value = item[header];
+        td.textContent = formatCallback ? formatCallback(header, value) : value ? value.toString() : "";
+        row.appendChild(td);
+      });
+      tbody.appendChild(row);
+    });
+    table.appendChild(thead);
+    table.appendChild(tbody);
+    targetDiv.appendChild(table);
+  }
 })();

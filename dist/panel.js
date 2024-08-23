@@ -97,6 +97,20 @@
       }
     }
   );
+  function simplifyData(betData) {
+    const result = Object.keys(betData.runners).map(
+      (runnerName) => {
+        const simple = {
+          name: runnerName,
+          backPrice: betData.runners[runnerName].backPrice.pct,
+          difference: betData.runners[runnerName].difference.sigDiff,
+          layPrice: betData.runners[runnerName].layPrice.pct
+        };
+        return simple;
+      }
+    );
+    return result;
+  }
   chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.type === "RACING_DATA") {
       const updateTime = document.getElementById("update-time");
@@ -107,11 +121,11 @@
       }
       if (logContent) {
         jsonToTable(
-          request.message.runners,
+          simplifyData(request.message),
           "log-content",
           0,
           (key) => key !== "size" && key !== "backPressed",
-          (key, value) => key === "pct" ? `${value.toFixed(2)}%` : value.toString()
+          (key, value) => key === "backPrice" ? `${value.toFixed(2)}%` : key === "layPrice" ? `${value.toFixed(2)}%` : value.toString()
         );
       }
     }

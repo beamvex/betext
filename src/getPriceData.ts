@@ -1,3 +1,5 @@
+import { findNumberIndex } from "./utils";
+
 export function getPriceData(
   labels: HTMLCollectionOf<HTMLLabelElement>,
   price: IPrice
@@ -15,8 +17,10 @@ export function getBetData(opb: HTMLCollectionOf<Element>): IRace {
     let runnerName = "unk";
     const back: IPrice = { odds: 0, size: 0, pct: 0 };
     const lay: IPrice = { odds: 0, size: 0, pct: 0 };
+    const difference: IDifference = { numericDiff: 0, sigDiff: 0 };
     const runnerData: IRunner = {
       backPrice: back,
+      difference,
       layPrice: lay,
       backPressed: false,
     };
@@ -47,6 +51,9 @@ export function getBetData(opb: HTMLCollectionOf<Element>): IRace {
         }
       }
     }
+
+    difference.numericDiff = lay.odds - back.odds;
+    difference.sigDiff = findNumberIndex(lay.odds) - findNumberIndex(back.odds);
 
     message.runners[runnerName] = runnerData;
   }

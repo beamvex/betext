@@ -1,4 +1,4 @@
-import { jsonToTable } from "./jsonToTable";
+import { jsonToTable as simpleJsonToTable } from "./jsonToTable";
 
 let logContent: HTMLElement | null;
 
@@ -20,6 +20,22 @@ chrome.devtools.inspectedWindow.eval(
     }
   }
 );
+
+function simplifyData(betData: IRace): IRunnerSimple[] {
+  const result: IRunnerSimple[] = Object.keys(betData.runners).map(
+    (runnerName) => {
+      const simple: IRunnerSimple = {
+        name: runnerName,
+        backPrice: betData.runners[runnerName].backPrice.pct,
+        difference: betData.runners[runnerName].difference.sigDiff,
+        layPrice: betData.runners[runnerName].layPrice.pct,
+      };
+      return simple;
+    }
+  );
+
+  return result;
+}
 
 // DevTools Script
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
@@ -47,13 +63,17 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
     if (logContent) {
       // Create or replace the table inside the div with id 'tableContainer'
-      jsonToTable(
-        request.message.runners,
+      simpleJsonToTable(
+        simplifyData(request.message),
         "log-content",
         0,
         (key) => key !== "size" && key !== "backPressed",
         (key, value) =>
-          key === "pct" ? `${value.toFixed(2)}%` : value.toString()
+          key === "backPrice"
+            ? `${value.toFixed(2)}%`
+            : key === "layPrice"
+            ? `${value.toFixed(2)}%`
+            : value.toString()
       );
     }
   }
