@@ -38,7 +38,6 @@ export function getBetData(opb: HTMLCollectionOf<Element>): IRace {
 
         if (buttons && buttons.length > 0) {
           const pressed = buttons[0].getAttribute("is-pressed");
-          console.log("pressed", buttons[0]);
           runnerData.backPressed = pressed === "true";
         }
       } else if (j == 4) {

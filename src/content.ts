@@ -1,6 +1,8 @@
 import { getBetData } from "./getPriceData";
 import { waitForElement } from "./waitforelement";
 
+const myLoc = window.location.href;
+
 console.log("Content script loaded");
 
 // Code to be executed on the page
@@ -13,15 +15,20 @@ console.log("This script is running on: " + window.location.href);
 // injected-script.js
 
 function timerLoop() {
-  const opb = document.getElementsByClassName("runner-line");
+  if (myLoc === window.location.href) {
+    console.log("tick");
+    const opb = document.getElementsByClassName("runner-line");
 
-  const message = getBetData(opb);
+    const message = getBetData(opb);
 
-  sendBetData(message);
+    sendBetData(message);
 
-  setTimeout(() => {
-    timerLoop();
-  }, 1000);
+    setTimeout(() => {
+      timerLoop();
+    }, 1000);
+  } else {
+    console.log("changed page");
+  }
 }
 
 function sendBetData(message: IRace) {

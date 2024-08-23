@@ -33,7 +33,6 @@
           const buttons = cells[j].getElementsByTagName("button");
           if (buttons && buttons.length > 0) {
             const pressed = buttons[0].getAttribute("is-pressed");
-            console.log("pressed", buttons[0]);
             runnerData.backPressed = pressed === "true";
           }
         } else if (j == 4) {
@@ -85,16 +84,22 @@
   }
 
   // src/content.ts
+  var myLoc = window.location.href;
   console.log("Content script loaded");
   console.log("Content script injected on", window.location.href);
   console.log("This script is running on: " + window.location.href);
   function timerLoop() {
-    const opb = document.getElementsByClassName("runner-line");
-    const message = getBetData(opb);
-    sendBetData(message);
-    setTimeout(() => {
-      timerLoop();
-    }, 1e3);
+    if (myLoc === window.location.href) {
+      console.log("tick");
+      const opb = document.getElementsByClassName("runner-line");
+      const message = getBetData(opb);
+      sendBetData(message);
+      setTimeout(() => {
+        timerLoop();
+      }, 1e3);
+    } else {
+      console.log("changed page");
+    }
   }
   function sendBetData(message) {
     chrome.runtime.sendMessage({
