@@ -1,4 +1,5 @@
 import { getBetData } from "./getPriceData";
+import { updateBets } from "./updateBets";
 import { waitForElement } from "./waitforelement";
 
 const myLoc = window.location.href;
@@ -22,6 +23,8 @@ function timerLoop() {
     const message = getBetData(opb);
 
     sendBetData(message);
+
+    updateBets(message);
 
     setTimeout(() => {
       timerLoop();
