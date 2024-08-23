@@ -1,16 +1,19 @@
 "use strict";
-document.addEventListener("DOMContentLoaded", () => {
+(() => {
+  // src/popup.ts
+  document.addEventListener("DOMContentLoaded", () => {
     const button = document.getElementById("changeColor");
     button.addEventListener("click", () => {
-        chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-            if (tabs[0].id) {
-                chrome.scripting.executeScript({
-                    target: { tabId: tabs[0].id },
-                    func: () => {
-                        document.body.style.backgroundColor = "lightgreen";
-                    },
-                });
+      chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+        if (tabs[0].id) {
+          chrome.scripting.executeScript({
+            target: { tabId: tabs[0].id },
+            func: () => {
+              document.body.style.backgroundColor = "lightgreen";
             }
-        });
+          });
+        }
+      });
     });
-});
+  });
+})();

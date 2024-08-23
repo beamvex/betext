@@ -1,9 +1,6 @@
 #!/bin/bash
 
-
-npx tsc
-
-
+npx esbuild src/* --outdir=dist/ --bundle
 
 echo "copying"
 mkdir -p /mnt/c/software/betext/
