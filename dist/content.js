@@ -1,40 +1,6 @@
 "use strict";
 (() => {
-  // src/content.ts
-  function waitForElement(selector, callback, timeoutCallback, timeoutDuration = 5e3) {
-    const currurl = window.location.href;
-    const element = document.querySelector(selector);
-    let fired = false;
-    if (element) {
-      callback(element);
-      return;
-    }
-    const observer = new MutationObserver((mutations, obs) => {
-      if (window.location.href === currurl) {
-        const element2 = document.querySelector(selector);
-        if (element2) {
-          fired = true;
-          timeoutId && clearTimeout(timeoutId);
-          callback(element2);
-          obs.disconnect();
-        }
-      } else {
-        obs.disconnect();
-      }
-    });
-    observer.observe(document, {
-      childList: true,
-      subtree: true
-    });
-    const timeoutId = timeoutCallback ? setTimeout(() => {
-      if (window.location.href === currurl) {
-        if (!fired) {
-          observer.disconnect();
-          timeoutCallback();
-        }
-      }
-    }, timeoutDuration) : null;
-  }
+  // src/getPriceData.ts
   function getPriceData(labels, price) {
     price.odds = Number(labels[0].innerText);
     price.size = Number(labels[1].innerText.substring(1));
@@ -81,6 +47,44 @@
     }
     return message;
   }
+
+  // src/waitforelement.ts
+  function waitForElement(selector, callback, timeoutCallback, timeoutDuration = 5e3) {
+    const currurl = window.location.href;
+    const element = document.querySelector(selector);
+    let fired = false;
+    if (element) {
+      callback(element);
+      return;
+    }
+    const observer = new MutationObserver((mutations, obs) => {
+      if (window.location.href === currurl) {
+        const element2 = document.querySelector(selector);
+        if (element2) {
+          fired = true;
+          timeoutId && clearTimeout(timeoutId);
+          callback(element2);
+          obs.disconnect();
+        }
+      } else {
+        obs.disconnect();
+      }
+    });
+    observer.observe(document, {
+      childList: true,
+      subtree: true
+    });
+    const timeoutId = timeoutCallback ? setTimeout(() => {
+      if (window.location.href === currurl) {
+        if (!fired) {
+          observer.disconnect();
+          timeoutCallback();
+        }
+      }
+    }, timeoutDuration) : null;
+  }
+
+  // src/content.ts
   console.log("Content script loaded");
   console.log("Content script injected on", window.location.href);
   console.log("This script is running on: " + window.location.href);

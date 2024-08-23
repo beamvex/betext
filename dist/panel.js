@@ -1,43 +1,6 @@
 "use strict";
 (() => {
-  // src/panel.ts
-  var logContent;
-  if (document) {
-    logContent = document.getElementById("log-content");
-    document.getElementById("myButton")?.addEventListener("click", () => {
-      console.log("Button clicked!");
-      if (logContent) {
-        logContent.innerText += "hello\n";
-      }
-    });
-  }
-  chrome.devtools.inspectedWindow.eval(
-    "document.title",
-    (result, isException) => {
-      if (logContent) {
-        logContent.innerText += result + "\n";
-      }
-      if (isException) {
-        console.error("Error fetching title:", isException);
-      } else {
-        console.log("Page title is:", result);
-      }
-    }
-  );
-  chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-    if (request.type === "RACING_DATA") {
-      console.log("Message received in DevTools panel:", request.message);
-      if (logContent) {
-        jsonToTable(
-          request.message.runners,
-          "log-content",
-          0,
-          (key) => key !== "size" && key !== "backPressed",
-          (key, value) => key === "pct" ? `${value.toFixed(2)}%` : value.toString()
-        );
-      }
-    }
-  });
+  // src/jsonToTable.ts
   function jsonToTable(json, divId, level = 0, filterCallback, formatCallback) {
     const targetDiv = typeof divId === "string" ? document.getElementById(divId) : divId;
     if (!targetDiv) {
@@ -115,4 +78,43 @@
     table.appendChild(tbody);
     targetDiv.appendChild(table);
   }
+
+  // src/panel.ts
+  var logContent;
+  if (document) {
+    logContent = document.getElementById("log-content");
+    document.getElementById("myButton")?.addEventListener("click", () => {
+      console.log("Button clicked!");
+      if (logContent) {
+        logContent.innerText += "hello\n";
+      }
+    });
+  }
+  chrome.devtools.inspectedWindow.eval(
+    "document.title",
+    (result, isException) => {
+      if (logContent) {
+        logContent.innerText += result + "\n";
+      }
+      if (isException) {
+        console.error("Error fetching title:", isException);
+      } else {
+        console.log("Page title is:", result);
+      }
+    }
+  );
+  chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+    if (request.type === "RACING_DATA") {
+      console.log("Message received in DevTools panel:", request.message);
+      if (logContent) {
+        jsonToTable(
+          request.message.runners,
+          "log-content",
+          0,
+          (key) => key !== "size" && key !== "backPressed",
+          (key, value) => key === "pct" ? `${value.toFixed(2)}%` : value.toString()
+        );
+      }
+    }
+  });
 })();
