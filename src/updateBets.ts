@@ -29,10 +29,9 @@ export function updateBets(data: IRace): void {
   for (var i = 0; i < potbets.length; i++) {
     if (potbets[i] instanceof HTMLElement) {
       const spans = potbets[i].getElementsByTagName("span");
-      const runnerMatch = (spans[0] as HTMLElement).innerText.match(
-        /^[0-9+\. (.*)$]/
-      );
-
+      const spanText = (spans[0] as HTMLElement).innerText;
+      const runnerMatch = spanText.match(/^[0-9]+\. (.*)$/);
+      //console.log(JSON.stringify(spanText), runnerMatch);
       if (runnerMatch) {
         const inputs = potbets[i].getElementsByTagName("input");
         //console.log((inputs[0] as HTMLInputElement).value);

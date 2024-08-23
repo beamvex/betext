@@ -427,9 +427,8 @@
     for (var i = 0; i < potbets.length; i++) {
       if (potbets[i] instanceof HTMLElement) {
         const spans = potbets[i].getElementsByTagName("span");
-        const runnerMatch = spans[0].innerText.match(
-          /^[0-9+\. (.*)$]/
-        );
+        const spanText = spans[0].innerText;
+        const runnerMatch = spanText.match(/^[0-9]+\. (.*)$/);
         if (runnerMatch) {
           const inputs = potbets[i].getElementsByTagName("input");
           simulateTyping(
