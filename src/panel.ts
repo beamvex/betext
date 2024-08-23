@@ -1,4 +1,4 @@
-import { jsonToTable as simpleJsonToTable } from "./jsonToTable";
+import { simpleJsonToTable } from "./jsonToTable";
 
 let logContent: HTMLElement | null;
 
@@ -66,8 +66,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       simpleJsonToTable(
         simplifyData(request.message),
         "log-content",
-        0,
-        (key) => key !== "size" && key !== "backPressed",
+        (key) => true,
         (key, value) =>
           key === "backPrice"
             ? `${value.toFixed(2)}%`
