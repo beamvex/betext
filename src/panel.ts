@@ -27,12 +27,12 @@ chrome.devtools.inspectedWindow.eval(
 
 // DevTools Script
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-  if (request.type === "TO_DEVTOOLS") {
+  if (request.type === "RACING_DATA") {
     console.log("Message received in DevTools panel:", request.message);
 
     if (logContent) {
       // Create or replace the table inside the div with id 'tableContainer'
-      jsonToTable(request.message, "log-content");
+      jsonToTable(request.message.runners, "log-content");
     }
   }
 });

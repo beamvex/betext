@@ -185,7 +185,7 @@ waitForElement(
 
     // Injected or Content Script
     chrome.runtime.sendMessage({
-      type: "TO_DEVTOOLS",
+      type: "RACING_DATA",
 
       message,
     });
