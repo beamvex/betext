@@ -83,12 +83,6 @@
   var logContent;
   if (document) {
     logContent = document.getElementById("log-content");
-    document.getElementById("myButton")?.addEventListener("click", () => {
-      console.log("Button clicked!");
-      if (logContent) {
-        logContent.innerText += "hello\n";
-      }
-    });
   }
   chrome.devtools.inspectedWindow.eval(
     "document.title",
@@ -105,7 +99,12 @@
   );
   chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.type === "RACING_DATA") {
-      console.log("Message received in DevTools panel:", request.message);
+      const updateTime = document.getElementById("update-time");
+      const d = /* @__PURE__ */ new Date();
+      const datestring = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear() + " " + d.getHours() + ":" + d.getMinutes() + ":" + d.getSeconds();
+      if (updateTime instanceof HTMLElement) {
+        updateTime.innerText = datestring;
+      }
       if (logContent) {
         jsonToTable(
           request.message.runners,

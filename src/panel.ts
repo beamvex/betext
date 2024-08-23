@@ -4,12 +4,6 @@ let logContent: HTMLElement | null;
 
 if (document) {
   logContent = document.getElementById("log-content");
-  document.getElementById("myButton")?.addEventListener("click", () => {
-    console.log("Button clicked!");
-    if (logContent) {
-      logContent.innerText += "hello\n";
-    }
-  });
 }
 
 // Example of using the inspected window to get the page title
@@ -30,7 +24,26 @@ chrome.devtools.inspectedWindow.eval(
 // DevTools Script
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.type === "RACING_DATA") {
-    console.log("Message received in DevTools panel:", request.message);
+    const updateTime = document.getElementById("update-time");
+
+    const d = new Date();
+
+    const datestring =
+      d.getDate() +
+      "-" +
+      (d.getMonth() + 1) +
+      "-" +
+      d.getFullYear() +
+      " " +
+      d.getHours() +
+      ":" +
+      d.getMinutes() +
+      ":" +
+      d.getSeconds();
+
+    if (updateTime instanceof HTMLElement) {
+      updateTime.innerText = datestring;
+    }
 
     if (logContent) {
       // Create or replace the table inside the div with id 'tableContainer'

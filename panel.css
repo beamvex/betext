@@ -6,7 +6,7 @@ table {
 
 /* Level 0 (top-level) table styles */
 .table-level-0 {
-  border: 2px solid #333;
+  border: 1px solid #333;
 }
 
 .table-level-0 th,
@@ -18,7 +18,7 @@ table {
 
 /* Level 1 (first nested) table styles */
 .table-level-1 {
-  border: 2px solid #666;
+  border: 0px solid #666;
 }
 
 .table-level-1 th,
@@ -30,7 +30,7 @@ table {
 
 /* Level 2 (second nested) table styles */
 .table-level-2 {
-  border: 2px solid #999;
+  border: 0px solid #999;
 }
 
 .table-level-2 th,
@@ -41,3 +41,7 @@ table {
 }
 
 /* You can add more levels as needed */
+div {
+  padding: 0px;
+  margin: 0px;
+}

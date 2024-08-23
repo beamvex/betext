@@ -39,49 +39,41 @@ function sendBetData(message: IRace) {
   });
 }
 
+function buttonPressNeeded(message: IRace) {
+  let pressButton = false;
+
+  Object.keys(message.runners).map((runner) => {
+    if (!message.runners[runner].backPressed) {
+      pressButton = true;
+    }
+  });
+
+  return pressButton;
+}
+
+function clickBackAll(message: IRace, button: Element) {
+  // Simulate a click event
+  if (button instanceof HTMLButtonElement) {
+    if (buttonPressNeeded(message)) {
+      button.click();
+      console.log("Button clicked");
+    }
+  } else {
+    console.log("Button not found");
+  }
+}
+
 waitForElement(
   "button.rh-back-all",
-  function (button) {
+  function (button: Element) {
     const opb = document.getElementsByClassName("runner-line");
     let message = getBetData(opb);
 
-    let pressButton = false;
-
-    Object.keys(message.runners).map((runner) => {
-      if (!message.runners[runner].backPressed) {
-        pressButton = true;
-      }
-    });
-
-    // Simulate a click event
-    if (button instanceof HTMLButtonElement) {
-      if (pressButton) {
-        button.click();
-        console.log("Button clicked");
-      }
-    } else {
-      console.log("Button not found");
-    }
+    clickBackAll(message, button);
 
     message = getBetData(opb);
 
-    pressButton = false;
-
-    Object.keys(message.runners).map((runner) => {
-      if (!message.runners[runner].backPressed) {
-        pressButton = true;
-      }
-    });
-
-    // Simulate a click event
-    if (button instanceof HTMLButtonElement) {
-      if (pressButton) {
-        button.click();
-        console.log("Button clicked");
-      }
-    } else {
-      console.log("Button not found");
-    }
+    clickBackAll(message, button);
 
     timerLoop();
   },
