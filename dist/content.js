@@ -518,33 +518,11 @@
       message
     });
   }
-  function buttonPressNeeded(message) {
-    let pressButton = false;
-    Object.keys(message.runners).map((runner) => {
-      if (!message.runners[runner].backPressed) {
-        pressButton = true;
-      }
-    });
-    return pressButton;
-  }
-  function clickBackAll(message, button) {
-    if (button instanceof HTMLButtonElement) {
-      if (buttonPressNeeded(message)) {
-        button.click();
-        console.log("Button clicked");
-      }
-    } else {
-      console.log("Button not found");
-    }
-  }
   waitForElement(
     "button.rh-back-all",
     function(button) {
       const opb = document.getElementsByClassName("runner-line");
       let message = getBetData(opb);
-      clickBackAll(message, button);
-      message = getBetData(opb);
-      clickBackAll(message, button);
       timerLoop();
     },
     () => {

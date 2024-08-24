@@ -72,12 +72,6 @@ waitForElement(
     const opb = document.getElementsByClassName("runner-line");
     let message = getBetData(opb);
 
-    clickBackAll(message, button);
-
-    message = getBetData(opb);
-
-    clickBackAll(message, button);
-
     timerLoop();
   },
   () => {
