@@ -44,9 +44,9 @@ export function updateBets(data: IRace): void {
             : findNextInSequence(
                 runnerData.backPrice.odds,
                 Math.floor(diff / 2)
-              ) ?? 0;
+              ) ?? runnerData.backPrice.odds;
 
-        const targetSize = (100 / calcOdds).toFixed(2);
+        const targetSize = orOne(20 / calcOdds).toFixed(2);
 
         const targetOdds = String(calcOdds);
 
@@ -61,4 +61,8 @@ export function updateBets(data: IRace): void {
       }
     }
   }
+}
+
+function orOne(theNum: number): number {
+  return theNum >= 1 ? theNum : 1;
 }

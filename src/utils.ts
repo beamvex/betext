@@ -37,5 +37,5 @@ export function findNumberIndex(value: number): number {
 
 export function findNextInSequence(num: number, steps: number): number | null {
   let idx = findNumberIndex(num);
-  return ODDS_SEQUENCE[idx + 1];
+  return ODDS_SEQUENCE[idx + steps];
 }

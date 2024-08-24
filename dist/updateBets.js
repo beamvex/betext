@@ -358,7 +358,7 @@
   }
   function findNextInSequence(num, steps) {
     let idx = findNumberIndex(num);
-    return ODDS_SEQUENCE[idx + 1];
+    return ODDS_SEQUENCE[idx + steps];
   }
 
   // src/updateBets.ts
@@ -388,8 +388,8 @@
           const calcOdds = diff === 1 ? runnerData.backPrice.odds : findNextInSequence(
             runnerData.backPrice.odds,
             Math.floor(diff / 2)
-          ) ?? 0;
-          const targetSize = (100 / calcOdds).toFixed(2);
+          ) ?? runnerData.backPrice.odds;
+          const targetSize = orOne(20 / calcOdds).toFixed(2);
           const targetOdds = String(calcOdds);
           const inputs = potbets[i].getElementsByTagName("input");
           if (inputs[0].value !== targetOdds) {
@@ -401,5 +401,8 @@
         }
       }
     }
+  }
+  function orOne(theNum) {
+    return theNum >= 1 ? theNum : 1;
   }
 })();

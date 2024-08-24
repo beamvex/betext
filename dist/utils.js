@@ -358,6 +358,6 @@
   }
   function findNextInSequence(num, steps) {
     let idx = findNumberIndex(num);
-    return ODDS_SEQUENCE[idx + 1];
+    return ODDS_SEQUENCE[idx + steps];
   }
 })();
