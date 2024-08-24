@@ -1,3 +1,5 @@
+import { findNextInSequence } from "./utils";
+
 function simulateTyping(
   inputElement: HTMLInputElement,
   text: string,
@@ -33,11 +35,20 @@ export function updateBets(data: IRace): void {
       const runnerMatch = spanText.match(/^[0-9]+\. (.*)$/);
       //console.log(JSON.stringify(spanText), runnerMatch);
       if (runnerMatch) {
-        const runnerData = data.runners[runnerMatch[1]].backPrice;
+        const runnerData = data.runners[runnerMatch[1]];
+        const diff = runnerData.difference.sigDiff;
+
+        const calcOdds =
+          diff === 1
+            ? runnerData.backPrice.odds
+            : findNextInSequence(runnerData.backPrice.odds, 1) ?? 0;
+
+        const targetSize = (100 / calcOdds).toFixed(2);
+
+        const targetOdds = String(calcOdds);
+
         const inputs = potbets[i].getElementsByTagName("input");
         //console.log((inputs[0] as HTMLInputElement).value);
-        const targetOdds = String(runnerData.odds);
-        const targetSize = runnerData.pct.toFixed(2);
         if (inputs[0].value !== targetOdds) {
           simulateTyping(inputs[0], targetOdds, 150);
         }

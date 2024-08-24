@@ -356,6 +356,24 @@
   function findNumberIndex(value) {
     return ODDS_SEQUENCE.indexOf(value);
   }
+  function findNextInSequence(num, steps) {
+    let low = 0;
+    let high = ODDS_SEQUENCE.length - 1;
+    while (low <= high) {
+      const mid = Math.floor((low + high) / 2);
+      if (ODDS_SEQUENCE[mid] <= num) {
+        low = mid + 1;
+      } else {
+        high = mid - 1;
+      }
+    }
+    let targetIndex = low + steps;
+    if (targetIndex >= 0 && targetIndex < ODDS_SEQUENCE.length) {
+      return ODDS_SEQUENCE[targetIndex];
+    } else {
+      return null;
+    }
+  }
 
   // src/getPriceData.ts
   function getPriceData(labels, price) {
@@ -430,10 +448,12 @@
         const spanText = spans[0].innerText;
         const runnerMatch = spanText.match(/^[0-9]+\. (.*)$/);
         if (runnerMatch) {
-          const runnerData = data.runners[runnerMatch[1]].backPrice;
+          const runnerData = data.runners[runnerMatch[1]];
+          const diff = runnerData.difference.sigDiff;
+          const calcOdds = diff === 1 ? runnerData.backPrice.odds : findNextInSequence(runnerData.backPrice.odds, 1) ?? 0;
+          const targetSize = (100 / calcOdds).toFixed(2);
+          const targetOdds = String(calcOdds);
           const inputs = potbets[i].getElementsByTagName("input");
-          const targetOdds = String(runnerData.odds);
-          const targetSize = runnerData.pct.toFixed(2);
           if (inputs[0].value !== targetOdds) {
             simulateTyping(inputs[0], targetOdds, 150);
           }
