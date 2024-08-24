@@ -41,7 +41,10 @@ export function updateBets(data: IRace): void {
         const calcOdds =
           diff === 1
             ? runnerData.backPrice.odds
-            : findNextInSequence(runnerData.backPrice.odds, 1) ?? 0;
+            : findNextInSequence(
+                runnerData.backPrice.odds,
+                Math.floor(diff / 2)
+              ) ?? 0;
 
         const targetSize = (100 / calcOdds).toFixed(2);
 

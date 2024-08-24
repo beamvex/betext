@@ -36,23 +36,6 @@ export function findNumberIndex(value: number): number {
 }
 
 export function findNextInSequence(num: number, steps: number): number | null {
-  let low = 0;
-  let high = ODDS_SEQUENCE.length - 1;
-
-  while (low <= high) {
-    const mid = Math.floor((low + high) / 2);
-    if (ODDS_SEQUENCE[mid] <= num) {
-      low = mid + 1;
-    } else {
-      high = mid - 1;
-    }
-  }
-
-  let targetIndex = low + steps;
-
-  if (targetIndex >= 0 && targetIndex < ODDS_SEQUENCE.length) {
-    return ODDS_SEQUENCE[targetIndex];
-  } else {
-    return null;
-  }
+  let idx = findNumberIndex(num);
+  return ODDS_SEQUENCE[idx + 1];
 }
