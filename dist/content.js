@@ -430,13 +430,16 @@
         const spanText = spans[0].innerText;
         const runnerMatch = spanText.match(/^[0-9]+\. (.*)$/);
         if (runnerMatch) {
+          const runnerData = data.runners[runnerMatch[1]].backPrice;
           const inputs = potbets[i].getElementsByTagName("input");
-          simulateTyping(
-            inputs[0],
-            String(data.runners[runnerMatch[1]].backPrice.odds),
-            150
-          );
-          simulateTyping(inputs[1], "1", 150);
+          const targetOdds = String(runnerData.odds);
+          const targetSize = runnerData.pct.toFixed(2);
+          if (inputs[0].value !== targetOdds) {
+            simulateTyping(inputs[0], targetOdds, 150);
+          }
+          if (inputs[1].value !== targetSize) {
+            simulateTyping(inputs[1], targetSize, 150);
+          }
         }
       }
     }
