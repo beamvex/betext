@@ -34,30 +34,31 @@ export function updateBets(data: IRace): void {
       const spanText = (spans[0] as HTMLElement).innerText;
       const runnerMatch = spanText.match(/^[0-9]+\. (.*)$/);
       //console.log(JSON.stringify(spanText), runnerMatch);
-      if (runnerMatch) {
-        const runnerData = data.runners[runnerMatch[1]];
-        const diff = runnerData.difference.sigDiff;
 
-        const calcOdds =
-          diff === 1
-            ? runnerData.backPrice.odds
-            : findNextInSequence(
-                runnerData.backPrice.odds,
-                Math.floor(diff / 2)
-              ) ?? runnerData.backPrice.odds;
+      const runnerData = runnerMatch
+        ? data.runners[runnerMatch[1]]
+        : data.runners[spanText];
+      const diff = runnerData.difference.sigDiff;
 
-        const targetSize = orOne(20 / calcOdds).toFixed(2);
+      const calcOdds =
+        diff === 1
+          ? runnerData.backPrice.odds
+          : findNextInSequence(
+              runnerData.backPrice.odds,
+              Math.floor(diff / 2)
+            ) ?? runnerData.backPrice.odds;
 
-        const targetOdds = String(calcOdds);
+      const targetSize = orOne(20 / calcOdds).toFixed(2);
 
-        const inputs = potbets[i].getElementsByTagName("input");
-        //console.log((inputs[0] as HTMLInputElement).value);
-        if (inputs[0].value !== targetOdds) {
-          simulateTyping(inputs[0], targetOdds, 150);
-        }
-        if (inputs[1].value !== targetSize) {
-          simulateTyping(inputs[1], targetSize, 150);
-        }
+      const targetOdds = String(calcOdds);
+
+      const inputs = potbets[i].getElementsByTagName("input");
+      //console.log((inputs[0] as HTMLInputElement).value);
+      if (inputs[0].value !== targetOdds) {
+        simulateTyping(inputs[0], targetOdds, 150);
+      }
+      if (inputs[1].value !== targetSize) {
+        simulateTyping(inputs[1], targetSize, 150);
       }
     }
   }
