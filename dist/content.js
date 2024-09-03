@@ -453,18 +453,19 @@
       Object.keys(runnerBetInputs).map((key) => {
         const potbets2 = runnerBetInputs[key];
         if (potbets2.back && potbets2.lay) {
+          const backSize = 2 * potbets2.runnerData.backPrice.odds / potbets2.runnerData.layPrice.odds;
           simulateTyping(
             potbets2.back.price,
             String(potbets2.runnerData.layPrice.odds),
             0
           );
-          simulateTyping(potbets2.back.size, "200", 150);
+          simulateTyping(potbets2.back.size, backSize.toFixed(2), 150);
           simulateTyping(
             potbets2.lay.price,
             String(potbets2.runnerData.backPrice.odds),
             0
           );
-          simulateTyping(potbets2.lay.size, "100", 150);
+          simulateTyping(potbets2.lay.size, "2", 150);
         }
       });
     }

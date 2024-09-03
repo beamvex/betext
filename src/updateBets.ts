@@ -93,19 +93,23 @@ export function updateBets(data: IRace): void {
       const potbets = runnerBetInputs[key];
 
       if (potbets.back && potbets.lay) {
+        const backSize =
+          (2 * potbets.runnerData.backPrice.odds) /
+          potbets.runnerData.layPrice.odds;
+
         simulateTyping(
           potbets.back.price,
           String(potbets.runnerData.layPrice.odds),
           0
         );
-        simulateTyping(potbets.back.size, "200", 150);
+        simulateTyping(potbets.back.size, backSize.toFixed(2), 150);
 
         simulateTyping(
           potbets.lay.price,
           String(potbets.runnerData.backPrice.odds),
           0
         );
-        simulateTyping(potbets.lay.size, "100", 150);
+        simulateTyping(potbets.lay.size, "2", 150);
       }
     });
   }
