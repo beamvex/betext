@@ -5,6 +5,10 @@ function simulateTyping(
   text: string,
   delay = 100
 ) {
+  if (text === inputElement.value) {
+    return;
+  }
+
   // Clear any existing value in the input box
   inputElement.value = "";
 
@@ -28,6 +32,8 @@ function simulateTyping(
 export function updateBets(data: IRace): void {
   const potbets = document.getElementsByTagName("betslip-potential-bet");
 
+  const runnerBetInputs: Record<string, IPotBets> = {};
+
   for (var i = 0; i < potbets.length; i++) {
     if (potbets[i] instanceof HTMLElement) {
       const spans = potbets[i].getElementsByTagName("span");
@@ -35,11 +41,32 @@ export function updateBets(data: IRace): void {
       const runnerMatch = spanText.match(/^[0-9]+\. (.*)$/);
       //console.log(JSON.stringify(spanText), runnerMatch);
 
-      const runnerData = runnerMatch
-        ? data.runners[runnerMatch[1]]
-        : data.runners[spanText];
+      const { name, runnerData } = runnerMatch
+        ? { name: runnerMatch[1], runnerData: data.runners[runnerMatch[1]] }
+        : { name: spanText, runnerData: data.runners[spanText] };
       const diff = runnerData.difference.sigDiff;
 
+      const betInput = runnerBetInputs[name] ?? { runnerData };
+
+      runnerBetInputs[name] = betInput;
+
+      const side = potbets[i].getAttribute("side");
+
+      const inputs = potbets[i].getElementsByTagName("input");
+
+      const potbet: IPotBet = {
+        element: potbets[i] as HTMLElement,
+        price: inputs[0],
+        size: inputs[1],
+      };
+
+      if (side === "$ctrl.backBetsSide") {
+        betInput.back = potbet;
+      } else if (side === "$ctrl.layBetsSide") {
+        betInput.lay = potbet;
+      }
+
+      /*
       const calcOdds =
         diff === 1
           ? runnerData.backPrice.odds
@@ -52,7 +79,6 @@ export function updateBets(data: IRace): void {
 
       const targetOdds = String(calcOdds);
 
-      const inputs = potbets[i].getElementsByTagName("input");
       //console.log((inputs[0] as HTMLInputElement).value);
       if (inputs[0].value !== targetOdds) {
         simulateTyping(inputs[0], targetOdds, 150);
@@ -60,7 +86,28 @@ export function updateBets(data: IRace): void {
       if (inputs[1].value !== targetSize) {
         simulateTyping(inputs[1], targetSize, 150);
       }
+        */
     }
+
+    Object.keys(runnerBetInputs).map((key) => {
+      const potbets = runnerBetInputs[key];
+
+      if (potbets.back && potbets.lay) {
+        simulateTyping(
+          potbets.back.price,
+          String(potbets.runnerData.layPrice.odds),
+          0
+        );
+        simulateTyping(potbets.back.size, "200", 150);
+
+        simulateTyping(
+          potbets.lay.price,
+          String(potbets.runnerData.backPrice.odds),
+          0
+        );
+        simulateTyping(potbets.lay.size, "100", 150);
+      }
+    });
   }
 }
 

@@ -27,3 +27,15 @@ interface IRunnerSimple {
   difference: number;
   layPrice: number;
 }
+
+interface IPotBet {
+  element: HTMLElement;
+  price: HTMLInputElement;
+  size: HTMLInputElement;
+}
+
+interface IPotBets {
+  back?: IPotBet;
+  lay?: IPotBet;
+  runnerData: IRunner;
+}

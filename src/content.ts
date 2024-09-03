@@ -9,15 +9,8 @@ console.log("Content script loaded");
 // Code to be executed on the page
 console.log("Content script injected on", window.location.href);
 
-// More complex actions can be performed here
-// Example: Alert the URL of the current page
-console.log("This script is running on: " + window.location.href);
-
-// injected-script.js
-
 function timerLoop() {
   if (myLoc === window.location.href) {
-    console.log("tick");
     const opb = document.getElementsByClassName("runner-line");
 
     const message = getBetData(opb);
@@ -40,30 +33,6 @@ function sendBetData(message: IRace) {
     type: "RACING_DATA",
     message,
   });
-}
-
-function buttonPressNeeded(message: IRace) {
-  let pressButton = false;
-
-  Object.keys(message.runners).map((runner) => {
-    if (!message.runners[runner].backPressed) {
-      pressButton = true;
-    }
-  });
-
-  return pressButton;
-}
-
-function clickBackAll(message: IRace, button: Element) {
-  // Simulate a click event
-  if (button instanceof HTMLButtonElement) {
-    if (buttonPressNeeded(message)) {
-      button.click();
-      console.log("Button clicked");
-    }
-  } else {
-    console.log("Button not found");
-  }
 }
 
 waitForElement(
