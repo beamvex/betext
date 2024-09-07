@@ -27,3 +27,11 @@ interface IRunnerSimple {
   difference: number;
   layPrice: number;
 }
+
+interface ISummary {
+  name: string;
+  backPriceMin: number;
+  backPriceMax: number;
+  layPriceMin: number;
+  layPriceMax: number;
+}

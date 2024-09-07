@@ -1,10 +1,13 @@
 import { simpleJsonToTable } from "./jsonToTable";
+import { summeriseHistory } from "./summariseHistory";
 
 let logContent: HTMLElement | null;
 
 if (document) {
   logContent = document.getElementById("log-content");
 }
+
+const history: Array<Array<IRunnerSimple>> = [];
 
 // Example of using the inspected window to get the page title
 chrome.devtools.inspectedWindow.eval(
@@ -26,9 +29,9 @@ function simplifyData(betData: IRace): IRunnerSimple[] {
     (runnerName) => {
       const simple: IRunnerSimple = {
         name: runnerName,
-        backPrice: betData.runners[runnerName].backPrice.pct,
+        backPrice: betData.runners[runnerName].backPrice.odds,
         difference: betData.runners[runnerName].difference.sigDiff,
-        layPrice: betData.runners[runnerName].layPrice.pct,
+        layPrice: betData.runners[runnerName].layPrice.odds,
       };
       return simple;
     }
@@ -61,10 +64,16 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       updateTime.innerText = datestring;
     }
 
+    const simple = simplifyData(request.message);
+
+    history.push(simple);
+
+    const histSum = summeriseHistory(history);
+
     if (logContent) {
       // Create or replace the table inside the div with id 'tableContainer'
       simpleJsonToTable(
-        simplifyData(request.message),
+        histSum,
         "log-content",
         (key) => true,
         (key, value) =>

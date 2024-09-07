@@ -40,11 +40,34 @@
     targetDiv.appendChild(table);
   }
 
+  // src/summariseHistory.ts
+  function summeriseHistory(history2) {
+    const resultMap = {};
+    history2.map((histPoint) => {
+      histPoint.map((runner) => {
+        const resData = resultMap[runner.name] ?? {
+          name: runner.name,
+          layPriceMax: runner.layPrice,
+          layPriceMin: runner.layPrice,
+          backPriceMax: runner.backPrice,
+          backPriceMin: runner.backPrice
+        };
+        resData.backPriceMax = Math.max(resData.backPriceMax, runner.backPrice);
+        resData.backPriceMin = Math.min(resData.backPriceMin, runner.backPrice);
+        resData.layPriceMax = Math.max(resData.layPriceMax, runner.layPrice);
+        resData.layPriceMin = Math.min(resData.layPriceMin, runner.layPrice);
+        resultMap[runner.name] = resData;
+      });
+    });
+    return Object.keys(resultMap).map((key) => resultMap[key]);
+  }
+
   // src/panel.ts
   var logContent;
   if (document) {
     logContent = document.getElementById("log-content");
   }
+  var history = [];
   chrome.devtools.inspectedWindow.eval(
     "document.title",
     (result, isException) => {
@@ -63,9 +86,9 @@
       (runnerName) => {
         const simple = {
           name: runnerName,
-          backPrice: betData.runners[runnerName].backPrice.pct,
+          backPrice: betData.runners[runnerName].backPrice.odds,
           difference: betData.runners[runnerName].difference.sigDiff,
-          layPrice: betData.runners[runnerName].layPrice.pct
+          layPrice: betData.runners[runnerName].layPrice.odds
         };
         return simple;
       }
@@ -80,9 +103,12 @@
       if (updateTime instanceof HTMLElement) {
         updateTime.innerText = datestring;
       }
+      const simple = simplifyData(request.message);
+      history.push(simple);
+      const histSum = summeriseHistory(history);
       if (logContent) {
         simpleJsonToTable(
-          simplifyData(request.message),
+          histSum,
           "log-content",
           (key) => true,
           (key, value) => key === "backPrice" ? `${value.toFixed(2)}%` : key === "layPrice" ? `${value.toFixed(2)}%` : value.toString()
