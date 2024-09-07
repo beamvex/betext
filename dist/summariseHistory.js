@@ -9,6 +9,7 @@
           name: runner.name,
           layPriceMax: runner.layPrice,
           layPriceMin: runner.layPrice,
+          diff: runner.backPrice - runner.layPrice,
           backPriceMax: runner.backPrice,
           backPriceMin: runner.backPrice
         };
@@ -20,6 +21,7 @@
           resData.layPriceMax = Math.max(resData.layPriceMax, runner.layPrice);
           resData.layPriceMin = Math.min(resData.layPriceMin, runner.layPrice);
         }
+        resData.diff = resData.backPriceMax - resData.layPriceMin;
         resultMap[runner.name] = resData;
       });
     });

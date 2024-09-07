@@ -130,7 +130,8 @@ export function simpleJsonToTable(
   jsonArray: Array<Record<string, any>>, // Expecting an array of objects
   divId: string | HTMLDivElement,
   filterCallback?: (key: string, value: any) => boolean,
-  formatCallback?: (key: string, value: any) => string
+  formatCallback?: (key: string, value: any) => string,
+  classCallback?: (key: string, value: any) => string
 ): void {
   const targetDiv =
     typeof divId === "string" ? document.getElementById(divId) : divId;
@@ -172,6 +173,11 @@ export function simpleJsonToTable(
     const row = document.createElement("tr");
     headers.forEach((header) => {
       const td = document.createElement("td");
+
+      if (classCallback) {
+        td.className = classCallback(header, value);
+      }
+
       const value = item[header];
       td.textContent = formatCallback
         ? formatCallback(header, value)

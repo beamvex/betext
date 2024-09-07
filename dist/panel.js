@@ -1,7 +1,7 @@
 "use strict";
 (() => {
   // src/jsonToTable.ts
-  function simpleJsonToTable(jsonArray, divId, filterCallback, formatCallback) {
+  function simpleJsonToTable(jsonArray, divId, filterCallback, formatCallback, classCallback) {
     const targetDiv = typeof divId === "string" ? document.getElementById(divId) : divId;
     if (!targetDiv) {
       console.error(`Div with id "${divId}" not found.`);
@@ -29,6 +29,9 @@
       const row = document.createElement("tr");
       headers.forEach((header) => {
         const td = document.createElement("td");
+        if (classCallback) {
+          td.className = classCallback(header, value);
+        }
         const value = item[header];
         td.textContent = formatCallback ? formatCallback(header, value) : value ? value.toString() : "";
         row.appendChild(td);
@@ -49,6 +52,7 @@
           name: runner.name,
           layPriceMax: runner.layPrice,
           layPriceMin: runner.layPrice,
+          diff: runner.backPrice - runner.layPrice,
           backPriceMax: runner.backPrice,
           backPriceMin: runner.backPrice
         };
@@ -60,6 +64,7 @@
           resData.layPriceMax = Math.max(resData.layPriceMax, runner.layPrice);
           resData.layPriceMin = Math.min(resData.layPriceMin, runner.layPrice);
         }
+        resData.diff = resData.backPriceMax - resData.layPriceMin;
         resultMap[runner.name] = resData;
       });
     });

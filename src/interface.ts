@@ -32,6 +32,7 @@ interface ISummary {
   name: string;
   backPriceMin: number;
   backPriceMax: number;
+  diff: number;
   layPriceMin: number;
   layPriceMax: number;
 }
