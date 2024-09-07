@@ -106,10 +106,10 @@
       const row = document.createElement("tr");
       headers.forEach((header) => {
         const td = document.createElement("td");
+        const value = item[header];
         if (classCallback) {
           td.className = classCallback(header, value);
         }
-        const value = item[header];
         td.textContent = formatCallback ? formatCallback(header, value) : value ? value.toString() : "";
         row.appendChild(td);
       });

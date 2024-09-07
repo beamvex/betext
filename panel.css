@@ -22,4 +22,12 @@ th {
   background-color: #f0f0f0;
   /* Slightly different background for headers */
   font-weight: bold;
-} 
+}
+
+td.greencell {
+  background-color: #55ff55;
+}
+
+td.redcell {
+  background-color: #ff5555;
+}

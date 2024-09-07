@@ -91,11 +91,9 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         "log-content",
         (key) => true,
         (key, value) =>
-          key === "backPrice"
-            ? `${value.toFixed(2)}%`
-            : key === "layPrice"
-            ? `${value.toFixed(2)}%`
-            : value.toString()
+          key === "diff" ? `${value.toFixed(2)}` : value.toString(),
+        (key, value) =>
+          key === "diff" ? (value > 0 ? "greencell" : "redcell") : ""
       );
     }
   }

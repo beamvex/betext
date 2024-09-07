@@ -29,10 +29,10 @@
       const row = document.createElement("tr");
       headers.forEach((header) => {
         const td = document.createElement("td");
+        const value = item[header];
         if (classCallback) {
           td.className = classCallback(header, value);
         }
-        const value = item[header];
         td.textContent = formatCallback ? formatCallback(header, value) : value ? value.toString() : "";
         row.appendChild(td);
       });
@@ -132,7 +132,8 @@
           histSum,
           "log-content",
           (key) => true,
-          (key, value) => key === "backPrice" ? `${value.toFixed(2)}%` : key === "layPrice" ? `${value.toFixed(2)}%` : value.toString()
+          (key, value) => key === "diff" ? `${value.toFixed(2)}` : value.toString(),
+          (key, value) => key === "diff" ? value > 0 ? "greencell" : "redcell" : ""
         );
       }
     }
