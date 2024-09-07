@@ -356,10 +356,6 @@
   function findNumberIndex(value) {
     return ODDS_SEQUENCE.indexOf(value);
   }
-  function findNextInSequence(num, steps) {
-    let idx = findNumberIndex(num);
-    return ODDS_SEQUENCE[idx + steps];
-  }
 
   // src/getPriceData.ts
   function getPriceData(labels, price) {
@@ -414,6 +410,9 @@
 
   // src/updateBets.ts
   function simulateTyping(inputElement, text, delay = 100) {
+    if (text === inputElement.value) {
+      return;
+    }
     inputElement.value = "";
     let index = 0;
     function typeCharacter() {
@@ -428,31 +427,48 @@
   }
   function updateBets(data) {
     const potbets = document.getElementsByTagName("betslip-potential-bet");
+    const runnerBetInputs = {};
     for (var i = 0; i < potbets.length; i++) {
       if (potbets[i] instanceof HTMLElement) {
         const spans = potbets[i].getElementsByTagName("span");
         const spanText = spans[0].innerText;
         const runnerMatch = spanText.match(/^[0-9]+\. (.*)$/);
-        const runnerData = runnerMatch ? data.runners[runnerMatch[1]] : data.runners[spanText];
+        const { name, runnerData } = runnerMatch ? { name: runnerMatch[1], runnerData: data.runners[runnerMatch[1]] } : { name: spanText, runnerData: data.runners[spanText] };
         const diff = runnerData.difference.sigDiff;
-        const calcOdds = diff === 1 ? runnerData.backPrice.odds : findNextInSequence(
-          runnerData.backPrice.odds,
-          Math.floor(diff / 2)
-        ) ?? runnerData.backPrice.odds;
-        const targetSize = orOne(20 / calcOdds).toFixed(2);
-        const targetOdds = String(calcOdds);
+        const betInput = runnerBetInputs[name] ?? { runnerData };
+        runnerBetInputs[name] = betInput;
+        const side = potbets[i].getAttribute("side");
         const inputs = potbets[i].getElementsByTagName("input");
-        if (inputs[0].value !== targetOdds) {
-          simulateTyping(inputs[0], targetOdds, 150);
-        }
-        if (inputs[1].value !== targetSize) {
-          simulateTyping(inputs[1], targetSize, 150);
+        const potbet = {
+          element: potbets[i],
+          price: inputs[0],
+          size: inputs[1]
+        };
+        if (side === "$ctrl.backBetsSide") {
+          betInput.back = potbet;
+        } else if (side === "$ctrl.layBetsSide") {
+          betInput.lay = potbet;
         }
       }
+      Object.keys(runnerBetInputs).map((key) => {
+        const potbets2 = runnerBetInputs[key];
+        if (potbets2.back && potbets2.lay) {
+          const backSize = 2 * potbets2.runnerData.backPrice.odds / potbets2.runnerData.layPrice.odds;
+          simulateTyping(
+            potbets2.back.price,
+            String(potbets2.runnerData.layPrice.odds),
+            0
+          );
+          simulateTyping(potbets2.back.size, backSize.toFixed(2), 150);
+          simulateTyping(
+            potbets2.lay.price,
+            String(potbets2.runnerData.backPrice.odds),
+            0
+          );
+          simulateTyping(potbets2.lay.size, "2", 150);
+        }
+      });
     }
-  }
-  function orOne(theNum) {
-    return theNum >= 1 ? theNum : 1;
   }
 
   // src/waitforelement.ts
@@ -495,10 +511,8 @@
   var myLoc = window.location.href;
   console.log("Content script loaded");
   console.log("Content script injected on", window.location.href);
-  console.log("This script is running on: " + window.location.href);
   function timerLoop() {
     if (myLoc === window.location.href) {
-      console.log("tick");
       const opb = document.getElementsByClassName("runner-line");
       const message = getBetData(opb);
       sendBetData(message);

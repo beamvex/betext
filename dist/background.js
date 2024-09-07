@@ -17,12 +17,12 @@
     }
   });
   var injectedTabs = {};
-  function injectScript(tabId) {
+  function injectScript(tabId, fileToInject) {
     injectedTabs[tabId] = true;
     chrome.scripting.executeScript(
       {
         target: { tabId },
-        files: ["dist/content.js"]
+        files: [fileToInject]
         // Specify the file containing the script to inject,
       },
       () => {
@@ -35,9 +35,14 @@
     );
   }
   chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-    if (changeInfo.status === "complete" && /^https?:/.test(tab.url ?? "") && /.*betfair.com.*/.test(tab.url ?? "")) {
-      console.log("got", tab.url, tabId);
-      injectScript(tabId);
+    if (changeInfo.status === "complete" && /^https?:/.test(tab.url ?? "")) {
+      if (/.*betfair.com.*/.test(tab.url ?? "")) {
+        console.log("got", tab.url, tabId);
+        injectScript(tabId, "dist/content.js");
+      } else if (/.*betfair.com.*/.test(tab.url ?? "")) {
+        console.log("got", tab.url, tabId);
+        injectScript(tabId, "dist/oddschecker.js");
+      }
     }
   });
   chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
