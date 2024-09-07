@@ -9,11 +9,17 @@ console.log("Content script loaded");
 // Code to be executed on the page
 console.log("Content script injected on", window.location.href);
 
+function getRaceName(document: Document): string {
+  return document.querySelector("span.venue-name")?.innerHTML ?? "RACENAME";
+}
+
 function timerLoop() {
   if (myLoc === window.location.href) {
     const opb = document.getElementsByClassName("runner-line");
 
     const message = getBetData(opb);
+
+    message.raceName = getRaceName(document);
 
     sendBetData(message);
 

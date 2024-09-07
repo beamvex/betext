@@ -8,6 +8,7 @@ if (document) {
 }
 
 const history: Array<Array<IRunnerSimple>> = [];
+let raceNameCurr = "";
 
 // Example of using the inspected window to get the page title
 chrome.devtools.inspectedWindow.eval(
@@ -40,28 +41,41 @@ function simplifyData(betData: IRace): IRunnerSimple[] {
   return result;
 }
 
+function padNumber(num: number, pad: number): string {
+  return String(num).padStart(pad, "0");
+}
+
 // DevTools Script
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.type === "RACING_DATA") {
     const updateTime = document.getElementById("update-time");
+    const raceName = document.getElementById("race-name");
 
     const d = new Date();
 
     const datestring =
-      d.getDate() +
+      padNumber(d.getDate(), 2) +
       "-" +
-      (d.getMonth() + 1) +
+      padNumber(d.getMonth() + 1, 2) +
       "-" +
       d.getFullYear() +
       " " +
-      d.getHours() +
+      padNumber(d.getHours(), 2) +
       ":" +
-      d.getMinutes() +
+      padNumber(d.getMinutes(), 2) +
       ":" +
-      d.getSeconds();
+      padNumber(d.getSeconds(), 2);
 
     if (updateTime instanceof HTMLElement) {
       updateTime.innerText = datestring;
+    }
+    if (raceName instanceof HTMLElement) {
+      raceName.innerText = request.message.raceName;
+    }
+
+    if (raceNameCurr !== request.message.raceName) {
+      raceNameCurr = request.message.raceName;
+      history.length = 0;
     }
 
     const simple = simplifyData(request.message);

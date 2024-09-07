@@ -511,10 +511,14 @@
   var myLoc = window.location.href;
   console.log("Content script loaded");
   console.log("Content script injected on", window.location.href);
+  function getRaceName(document2) {
+    return document2.querySelector("span.venue-name")?.innerHTML ?? "RACENAME";
+  }
   function timerLoop() {
     if (myLoc === window.location.href) {
       const opb = document.getElementsByClassName("runner-line");
       const message = getBetData(opb);
+      message.raceName = getRaceName(document);
       sendBetData(message);
       updateBets(message);
       setTimeout(() => {

@@ -68,6 +68,7 @@
     logContent = document.getElementById("log-content");
   }
   var history = [];
+  var raceNameCurr = "";
   chrome.devtools.inspectedWindow.eval(
     "document.title",
     (result, isException) => {
@@ -95,13 +96,24 @@
     );
     return result;
   }
+  function padNumber(num, pad) {
+    return String(num).padStart(pad, "0");
+  }
   chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.type === "RACING_DATA") {
       const updateTime = document.getElementById("update-time");
+      const raceName = document.getElementById("race-name");
       const d = /* @__PURE__ */ new Date();
-      const datestring = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear() + " " + d.getHours() + ":" + d.getMinutes() + ":" + d.getSeconds();
+      const datestring = padNumber(d.getDate(), 2) + "-" + padNumber(d.getMonth() + 1, 2) + "-" + d.getFullYear() + " " + padNumber(d.getHours(), 2) + ":" + padNumber(d.getMinutes(), 2) + ":" + padNumber(d.getSeconds(), 2);
       if (updateTime instanceof HTMLElement) {
         updateTime.innerText = datestring;
+      }
+      if (raceName instanceof HTMLElement) {
+        raceName.innerText = request.message.raceName;
+      }
+      if (raceNameCurr !== request.message.raceName) {
+        raceNameCurr = request.message.raceName;
+        history.length = 0;
       }
       const simple = simplifyData(request.message);
       history.push(simple);
