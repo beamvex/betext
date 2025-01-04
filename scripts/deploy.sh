@@ -2,7 +2,7 @@
 
 npx esbuild src/* --outdir=dist/ --bundle
 
-echo "copying"
+echo "$(date) copying"
 mkdir -p /mnt/c/software/betext/
 
 cp manifest.json /mnt/c/software/betext/

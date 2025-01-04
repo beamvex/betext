@@ -1,10 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Bettor Extension",
-  "version": "0.0.4",
-  "description": "Make money on betfair",
+  "version": "0.0.6",
+  "description": "work out true odds from betting sites",
   "devtools_page": "devtools.html",
-  "action": {},
   "background": {
     "service_worker": "dist/background.js"
   },
@@ -14,5 +13,12 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "host_permissions": ["https://www.betfair.com/*"]
+  "host_permissions": ["https://www.betfair.com/*"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "My Extension"
+  }
 }

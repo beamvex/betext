@@ -1,0 +1,830 @@
+Setting up watches.
+Watches established.
+Event detected: MODIFY on background.ts
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 22ms
+copying
+Event detected: MODIFY on background.ts
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 6ms
+copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 8ms
+copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 5ms
+copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 6ms
+Sat Jan  4 12:20:44 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 5ms
+Sat Jan  4 12:20:44 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 7ms
+Sat Jan  4 12:27:12 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 6ms
+Sat Jan  4 12:27:12 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 6ms
+Sat Jan  4 12:27:42 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 6ms
+Sat Jan  4 12:27:42 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 5ms
+Sat Jan  4 12:28:45 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 6ms
+Sat Jan  4 12:28:45 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 6ms
+Sat Jan  4 12:31:39 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 5ms
+Sat Jan  4 12:31:39 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 6ms
+Sat Jan  4 12:32:35 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 6ms
+Sat Jan  4 12:32:36 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 6ms
+Sat Jan  4 12:34:22 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 8ms
+Sat Jan  4 12:34:23 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 7ms
+Sat Jan  4 12:38:46 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 5ms
+Sat Jan  4 12:38:47 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 5ms
+Sat Jan  4 12:40:45 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 5ms
+Sat Jan  4 12:40:46 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 5ms
+Sat Jan  4 12:44:55 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 7ms
+Sat Jan  4 12:44:55 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 6ms
+Sat Jan  4 12:45:45 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 5ms
+Sat Jan  4 12:45:45 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 10ms
+Sat Jan  4 12:51:23 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 4ms
+Sat Jan  4 12:51:23 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 6ms
+Sat Jan  4 12:57:34 GMT 2025 copying
+Event detected: MODIFY on 
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             548b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 6ms
+Sat Jan  4 12:57:34 GMT 2025 copying
+Event detected: MODIFY on popup.ts
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             674b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 6ms
+Sat Jan  4 12:59:35 GMT 2025 copying
+Event detected: MODIFY on popup.ts
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             674b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 5ms
+Sat Jan  4 12:59:35 GMT 2025 copying
+Event detected: MODIFY on popup.ts
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             711b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 7ms
+Sat Jan  4 13:00:36 GMT 2025 copying
+Event detected: MODIFY on popup.ts
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             711b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 6ms
+Sat Jan  4 13:00:37 GMT 2025 copying
+Event detected: MODIFY on popup.ts
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             707b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 6ms
+Sat Jan  4 13:01:15 GMT 2025 copying
+Event detected: MODIFY on popup.ts
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             707b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 6ms
+Sat Jan  4 13:01:15 GMT 2025 copying
+Event detected: MODIFY on popup.ts
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             707b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 5ms
+Sat Jan  4 13:01:32 GMT 2025 copying
+Event detected: MODIFY on popup.ts
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             707b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 5ms
+Sat Jan  4 13:01:33 GMT 2025 copying
+Event detected: MODIFY on popup.ts
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             780b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 6ms
+Sat Jan  4 13:03:46 GMT 2025 copying
+Event detected: MODIFY on popup.ts
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             780b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 6ms
+Sat Jan  4 13:03:46 GMT 2025 copying
+Event detected: MODIFY on popup.ts
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             811b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 5ms
+Sat Jan  4 13:07:38 GMT 2025 copying
+Event detected: MODIFY on popup.ts
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             811b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 6ms
+Sat Jan  4 13:07:38 GMT 2025 copying
+Event detected: MODIFY on popup.ts
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             949b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 7ms
+Sat Jan  4 13:10:53 GMT 2025 copying
+Event detected: MODIFY on popup.ts
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/popup.js             949b 
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 5ms
+Sat Jan  4 13:10:53 GMT 2025 copying
+Event detected: MODIFY on popup.ts
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/popup.js             1.2kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 6ms
+Sat Jan  4 13:14:52 GMT 2025 copying
+Event detected: MODIFY on popup.ts
+Running script...
+
+  dist/content.js           9.6kb
+  dist/getPriceData.js      5.1kb
+  dist/panel.js             4.8kb
+  dist/jsonToTable.js       4.5kb
+  dist/utils.js             3.4kb
+  dist/updateBets.js        2.3kb
+  dist/popup.js             1.2kb
+  dist/summariseHistory.js  1.1kb
+  dist/waitforelement.js    1.0kb
+  dist/devtools.js          227b 
+  dist/background.js        147b 
+  dist/interface.js          29b 
+
+⚡ Done in 6ms
+Sat Jan  4 13:14:52 GMT 2025 copying
