@@ -7,8 +7,12 @@ document.addEventListener("DOMContentLoaded", () => {
           target: { tabId: tabs[0].id },
           func: () => {
             console.clear();
-            console.log("insane");
+
             const divsWithClass = document.querySelectorAll("tr.runner-line");
+
+            let totalPct = 0;
+
+            const runnerData: Array<{ runnername?: string; pct?: number }> = [];
 
             // Iterate over the found divs
             divsWithClass.forEach((div) => {
@@ -16,18 +20,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
               const prices = div.querySelectorAll("ours-price-button");
 
-              // Do something with each div, for example:
-              console.log(runnername.textContent);
-
               prices.forEach((price) => {
                 if (price.getAttribute("type") === "back") {
                   const button = price.querySelector("button");
                   if (button?.getAttribute("is-best-selection") === "true") {
-                    console.log(button.textContent);
+                    const labels = button.querySelectorAll("label");
+
+                    const pct = 100 / Number(labels[0].textContent);
+                    totalPct += pct;
+                    runnerData.push({
+                      runnername: String(runnername?.textContent),
+                      pct,
+                    });
                   }
                 }
               });
             });
+
+            runnerData.forEach((rd) => {
+              console.log(rd.runnername, rd.pct?.toFixed(2));
+            });
+
+            console.log(totalPct);
           },
         });
       }

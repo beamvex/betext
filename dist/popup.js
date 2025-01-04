@@ -10,21 +10,31 @@
             target: { tabId: tabs[0].id },
             func: () => {
               console.clear();
-              console.log("insane");
               const divsWithClass = document.querySelectorAll("tr.runner-line");
+              let totalPct = 0;
+              const runnerData = [];
               divsWithClass.forEach((div) => {
                 const runnername = div.querySelector("div.name");
                 const prices = div.querySelectorAll("ours-price-button");
-                console.log(runnername.textContent);
                 prices.forEach((price) => {
                   if (price.getAttribute("type") === "back") {
                     const button2 = price.querySelector("button");
                     if (button2?.getAttribute("is-best-selection") === "true") {
-                      console.log(button2.textContent);
+                      const labels = button2.querySelectorAll("label");
+                      const pct = 100 / Number(labels[0].textContent);
+                      totalPct += pct;
+                      runnerData.push({
+                        runnername: String(runnername?.textContent),
+                        pct
+                      });
                     }
                   }
                 });
               });
+              runnerData.forEach((rd) => {
+                console.log(rd.runnername, rd.pct?.toFixed(2));
+              });
+              console.log(totalPct);
             }
           });
         }
