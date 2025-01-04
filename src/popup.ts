@@ -38,7 +38,15 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             runnerData.forEach((rd) => {
-              console.log(rd.runnername, rd.pct?.toFixed(2));
+              const truepct = ((rd.pct ?? 0) / totalPct) * 100;
+              const trueodds = 1 / ((rd.pct ?? 0) / totalPct);
+
+              console.log(
+                rd.runnername,
+                rd.pct?.toFixed(2),
+                truepct.toFixed(2),
+                trueodds.toFixed(2)
+              );
             });
 
             console.log(totalPct);
