@@ -3,11 +3,19 @@
 npx esbuild src/* --outdir=dist/ --bundle
 
 echo "$(date) copying"
-mkdir -p /mnt/c/software/betext/
 
-cp manifest.json /mnt/c/software/betext/
-cp *.html /mnt/c/software/betext/
-cp *.css /mnt/c/software/betext/
+# Detect if running in WSL
+if uname -r | grep -q "WSL"; then
+    TARGET_DIR="/mnt/c/software/betext"
+else
+    TARGET_DIR="$HOME/.local/share/betext"
+fi
 
-cp -r icons /mnt/c/software/betext/
-cp -r dist /mnt/c/software/betext/
+mkdir -p "$TARGET_DIR"
+
+cp manifest.json "$TARGET_DIR"/
+cp *.html "$TARGET_DIR"/
+cp *.css "$TARGET_DIR"/
+
+cp -r icons "$TARGET_DIR"/
+cp -r dist "$TARGET_DIR"/
