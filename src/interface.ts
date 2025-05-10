@@ -1,27 +1,27 @@
-interface IDifference {
+export interface IDifference {
   numericDiff: number;
   sigDiff: number;
 }
 
-interface IPrice {
+export interface IPrice {
   size: number;
   odds: number;
   pct: number;
 }
 
-interface IRunner {
+export interface IRunner {
   backPrice: IPrice;
   difference: IDifference;
   layPrice: IPrice;
   backPressed: boolean;
 }
 
-interface IRace {
+export interface IRace {
   runners: Record<string, IRunner>;
   raceName: string;
 }
 
-interface IRunnerSimple {
+export interface IRunnerSimple {
   name: string;
   backPrice: number;
   difference: number;

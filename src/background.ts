@@ -1,67 +1,34 @@
+// Background script for Betfair Exchange Extension
+
 chrome.runtime.onInstalled.addListener(() => {
   console.log("Extension Installed");
 });
-/*
-chrome.action.onClicked.addListener(async (tab) => {
-  if (tab.id) {
-    chrome.tabs.create(
-      {
-        url: "https://www.betfair.com/exchange/plus/en/greyhound-racing-betting-4339",
-      },
-      function (tab) {
-        console.log("New tab opened with ID:", tab.id);
-      }
-    );
 
-    /*
-    await chrome.scripting.executeScript({
-      target: { tabId: tab.id },
-      func: changeBackgroundColor,
-    }); * /
-  }
+// Open Betfair Exchange when extension icon is clicked
+chrome.action.onClicked.addListener(() => {
+  chrome.tabs.create({
+    url: "https://www.betfair.com/exchange/plus/"
+  });
 });
 
+// Track which tabs have had scripts injected
 const injectedTabs: Record<number, boolean> = {};
 
 // Function to inject script
-function injectScript(tabId: number, fileToInject: string) {
-  injectedTabs[tabId] = true;
+function injectScript(tabId: number) {
+  if (injectedTabs[tabId]) return;
+  injectedTabs[tabId] = false;
 
-  chrome.scripting.executeScript(
-    {
-      target: { tabId: tabId },
-      files: [fileToInject], // Specify the file containing the script to inject,
-    },
-    () => {
-      if (chrome.runtime.lastError) {
-        console.error(chrome.runtime.lastError);
-      } else {
-        console.log("Script injected into tab:", tabId);
-      }
-    }
-  );
+  chrome.scripting.executeScript({
+    target: { tabId: tabId },
+    files: ["dist/content.js"]
+  }).catch(err => console.error("Script injection failed:", err));
 }
 
 // Listen for when a tab is updated
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-  if (changeInfo.status === "complete" && /^https?:/.test(tab.url ?? "")) {
-    if (/.*betfair.com.* /.test(tab.url ?? "")) {
-      console.log("got", tab.url, tabId);
-      injectScript(tabId, "dist/content.js");
-    } else if (/.*betfair.com.* /.test(tab.url ?? "")) {
-      console.log("got", tab.url, tabId);
-      injectScript(tabId, "dist/oddschecker.js");
-    }
+  console.log("Tab updated:", tabId, changeInfo.status, tab.url);
+  if (changeInfo.status === "complete" && tab.url?.includes("betfair.com/exchange")) {
+    injectScript(tabId);
   }
 });
-
-// Background Script
-chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-  if (request.type === "FROM_PAGE") {
-    chrome.runtime.sendMessage({
-      type: "TO_DEVTOOLS",
-      message: request.message,
-    });
-  }
-});
-*/

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Bettor Extension",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "description": "work out true odds from betting sites",
   "devtools_page": "devtools.html",
   "background": {
@@ -15,10 +15,6 @@
   },
   "host_permissions": ["https://www.betfair.com/*"],
   "action": {
-    "default_popup": "popup.html"
-  },
-  "browser_action": {
-    "default_popup": "popup.html",
-    "default_title": "My Extension"
+    "default_title": "Open Betfair Exchange"
   }
 }

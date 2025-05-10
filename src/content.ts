@@ -1,66 +1,111 @@
 import { getBetData } from "./getPriceData";
 import { updateBets } from "./updateBets";
 import { waitForElement } from "./waitforelement";
-
-const myLoc = window.location.href;
+import type { IRace } from "./interface";
 
 console.log("Content script loaded");
+
+// Update clock function
+function updateClock() {
+  const clockElement = document.querySelector('.betext-clock');
+  if (clockElement) {
+    const now = new Date();
+    const hours = now.getHours().toString().padStart(2, '0');
+    const minutes = now.getMinutes().toString().padStart(2, '0');
+    const seconds = now.getSeconds().toString().padStart(2, '0');
+    clockElement.textContent = `${hours}:${minutes}:${seconds}`;
+  }
+}
+
+function cycle() {
+  console.clear();
+  console.log("Update clock");
+  updateClock();
+
+  processRunners();
+}
+
+function processRunners() {
+  console.log("Process runners");
+
+  const runners = document.querySelectorAll(".runner-line");
+
+  runners.forEach((runner) => {
+    const runnerName = runner.querySelector("h3.runner-name");
+    const runnerOdds = runner.querySelectorAll("ours-price-button");
+    const bestBack = runnerOdds[2];
+    const bestBackOdds = bestBack.querySelectorAll("label")[0].textContent;
+    console.log(runnerName?.textContent, bestBackOdds);
+  });
+}
+
+// Create and inject the navigation bar
+if (!document.getElementById("betext-navbar")) {
+
+  // Add custom CSS for the navigation bar
+  const style = document.createElement('style');
+  style.textContent = `
+  .betext-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background-color:rgb(20, 20, 21);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 9999;
+    font-family: Arial, sans-serif;
+  }
+  .betext-nav-links {
+    display: flex;
+    align-items: center;
+  }
+  .betext-clock {
+    font-size: 16px;
+    font-weight: 500;
+    padding: 0 15px;
+    color: #ffffff;
+  }
+  .betext-navbar a {
+    color: white;
+    text-decoration: none;
+    padding: 0 15px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+  .betext-navbar a:hover {
+    background-color: #434C5E;
+  }
+  body {
+    margin-top: 40px !important;
+  }
+`;
+  document.head.appendChild(style);
+
+  const navbar = document.createElement('div');
+  navbar.id = "betext-navbar";
+  navbar.className = 'betext-navbar';
+  navbar.innerHTML = `
+  <div class="betext-nav-links">
+    <a href="/exchange/plus/">Home</a>
+    <a href="/exchange/plus/horse-racing">Horse Racing</a>
+    <a href="/exchange/plus/football">Football</a>
+    <a href="/exchange/plus/cricket">Cricket</a>
+    <a href="/exchange/plus/tennis">Tennis</a>
+  </div>
+  <div class="betext-clock"></div>
+`;
+  document.body.insertBefore(navbar, document.body.firstChild);
+
+  // Update clock every second
+  setInterval(cycle, 1000);
+}
 
 // Code to be executed on the page
 console.log("Content script injected on", window.location.href);
 
-function getRaceName(document: Document): string {
-  return document.querySelector("span.venue-name")?.innerHTML ?? "RACENAME";
-}
-
-function timerLoop() {
-  if (myLoc === window.location.href) {
-    const opb = document.getElementsByClassName("runner-line");
-
-    const message = getBetData(opb);
-
-    message.raceName = getRaceName(document);
-
-    sendBetData(message);
-
-    updateBets(message);
-
-    setTimeout(() => {
-      timerLoop();
-    }, 1000);
-  } else {
-    console.log("changed page");
-  }
-}
-
-function sendBetData(message: IRace) {
-  // Injected or Content Script
-  chrome.runtime.sendMessage({
-    type: "RACING_DATA",
-    message,
-  });
-}
-
-waitForElement(
-  "button.rh-back-all",
-  function (button: Element) {
-    const opb = document.getElementsByClassName("runner-line");
-    let message = getBetData(opb);
-
-    timerLoop();
-  },
-  () => {
-    console.log("timed out");
-    chrome.runtime.sendMessage({
-      type: "TO_DEVTOOLS",
-
-      message: "timed out",
-    });
-  }
-);
-
-chrome.runtime.sendMessage({
-  type: "TO_DEVTOOLS",
-
-  message: "running on page " + window.location.href,
-});
