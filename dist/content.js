@@ -21,12 +21,27 @@
   function processRunners() {
     console.log("Process runners");
     const runners = document.querySelectorAll(".runner-line");
+    const runnerData = [];
+    let totalProb = 0;
     runners.forEach((runner) => {
       const runnerName = runner.querySelector("h3.runner-name");
       const runnerOdds = runner.querySelectorAll("ours-price-button");
       const bestBack = runnerOdds[2];
-      const bestBackOdds = bestBack.querySelectorAll("label")[0].textContent;
-      console.log(runnerName?.textContent, bestBackOdds);
+      const bestBackOdds = Number(bestBack.querySelectorAll("label")[0].textContent);
+      const prob = (100 / bestBackOdds).toFixed(2);
+      runnerData.push({
+        runnername: String(runnerName?.textContent),
+        pct: Number(prob)
+      });
+      totalProb += Number(prob);
+    });
+    runnerData.forEach((rd) => {
+      const truepct = (rd.pct ?? 0) / totalProb * 100;
+      const trueodds = 1 / ((rd.pct ?? 0) / totalProb);
+      console.log(
+        "%c" + rd.runnername + ", " + rd.pct?.toFixed(2) + ", " + truepct.toFixed(2) + ", " + trueodds.toFixed(2),
+        "color: #7289DA; -webkit-text-stroke: 2px white; font-size: 17px; font-weight: bold;"
+      );
     });
   }
   if (!document.getElementById("betext-navbar")) {
