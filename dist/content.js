@@ -1,5 +1,20 @@
 "use strict";
 (() => {
+  // src/colorscheme.ts
+  var rgbToHex = (r, g, b) => {
+    const toHex = (n) => Math.round(n).toString(16).padStart(2, "0");
+    return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+  };
+  var startColor = { r: 135, g: 206, b: 250 };
+  var endColor = { r: 255, g: 99, b: 71 };
+  var colorscheme = Array.from({ length: 1e4 }, (_, i) => {
+    const ratio = i / 9999;
+    const r = startColor.r + (endColor.r - startColor.r) * ratio;
+    const g = startColor.g + (endColor.g - startColor.g) * ratio;
+    const b = startColor.b + (endColor.b - startColor.b) * ratio;
+    return rgbToHex(r, g, b);
+  });
+
   // src/content.ts
   console.log("Content script loaded");
   function updateClock() {
@@ -23,13 +38,24 @@
     const runners = document.querySelectorAll(".runner-line");
     const runnerData = [];
     let totalProb = 0;
+    let runnerCount = 0;
     runners.forEach((runner) => {
+      runnerCount++;
       const runnerName = runner.querySelector("h3.runner-name");
+      let runnerDataSpan = runner.querySelector(`#extdata-${runnerCount}`);
+      if (!runnerDataSpan) {
+        runnerDataSpan = document.createElement("span");
+        runnerDataSpan.id = `extdata-${runnerCount}`;
+        runnerDataSpan.textContent = "happy ";
+        runnerName?.parentNode?.appendChild(runnerDataSpan);
+      }
       const runnerOdds = runner.querySelectorAll("ours-price-button");
       const bestBack = runnerOdds[2];
       const bestBackOdds = Number(bestBack.querySelectorAll("label")[0].textContent);
       const prob = (100 / bestBackOdds).toFixed(2);
       runnerData.push({
+        runnerDataSpan,
+        runnerCount,
         runnername: String(runnerName?.textContent),
         pct: Number(prob)
       });
@@ -38,10 +64,9 @@
     runnerData.forEach((rd) => {
       const truepct = (rd.pct ?? 0) / totalProb * 100;
       const trueodds = 1 / ((rd.pct ?? 0) / totalProb);
-      console.log(
-        "%c" + rd.runnername + ", " + rd.pct?.toFixed(2) + ", " + truepct.toFixed(2) + ", " + trueodds.toFixed(2),
-        "color: #7289DA; -webkit-text-stroke: 2px white; font-size: 17px; font-weight: bold;"
-      );
+      if (rd.runnerDataSpan) {
+        rd.runnerDataSpan.innerHTML = '<table border="1" width="450" >' + (rd.runnerCount == 1 ? "<tr><th>Pct</th><th>True Pct</th><th>True Odds</th></tr>" : "") + '<tr style="background:' + colorscheme[Math.floor(Math.random() * colorscheme.length)] + '"><td width="150" align="right" style="padding-right: 5px;">' + rd.pct?.toFixed(2) + '</td><td width="150" align="right" style="padding-right: 5px;">' + truepct.toFixed(2) + '</td><td width="150" align="right" style="padding-right: 5px;">' + trueodds.toFixed(2) + "</td></tr></table>";
+      }
     });
   }
   if (!document.getElementById("betext-navbar")) {
