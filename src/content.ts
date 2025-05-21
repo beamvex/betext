@@ -26,12 +26,22 @@ function cycle() {
   processRunners();
 }
 
+type RunnerData = {
+  runnername?: string;
+  pct?: number;
+  runnerCount?: number;
+  runnerDataSpan?: Element;
+  targetPct?: number;
+  targetOdds?: number;
+};
+
+const runnerData: Record<string,RunnerData> = {};
+
 function processRunners() {
   console.log("Process runners");
 
   const runners = document.querySelectorAll(".runner-line");
 
-  const runnerData: Array<{ runnername?: string; pct?: number; runnerCount?: number, runnerDataSpan?: Element }> = [];
   let totalProb = 0;
   let runnerCount = 0;
 
@@ -39,6 +49,7 @@ function processRunners() {
 
     runnerCount++;
     const runnerName = runner.querySelector("h3.runner-name");
+    const runnerNameStr = String(runnerName?.textContent);
     let runnerDataSpan = runner.querySelector(`#extdata-${runnerCount}`);
 
     if (!runnerDataSpan) {
@@ -52,28 +63,46 @@ function processRunners() {
     const bestBack = runnerOdds[2];
     const bestBackOdds = Number(bestBack.querySelectorAll("label")[0].textContent);
     const prob = (100 / bestBackOdds).toFixed(2);
-    runnerData.push({
+
+
+    runnerData[runnerNameStr] = runnerData[runnerNameStr] ??{
       runnerDataSpan,
       runnerCount,
-      runnername: String(runnerName?.textContent),
-      pct: Number(prob),
-    });
+      runnername: runnerNameStr,
+    };
+
+    runnerData[runnerNameStr].pct = Number(prob);
+
     totalProb += Number(prob);
+
   });
 
-  runnerData.forEach((rd) => {
+  Object.keys(runnerData).forEach((key) => {
+    const rd = runnerData[key];
     const truepct = ((rd.pct ?? 0) / totalProb) * 100;
     const trueodds = 1 / ((rd.pct ?? 0) / totalProb);
 
+    if (!rd.targetPct) {
+      rd.targetPct = truepct;
+      rd.targetOdds = trueodds;
+    }
+
+    const pctRounded = Math.floor(Number(rd.pct?.toFixed(2))*100)
+
     if (rd.runnerDataSpan) {
 
-      rd.runnerDataSpan.innerHTML = '<table border="1" width="450" >' +
-      (rd.runnerCount == 1 ? "<tr><th>Pct</th><th>True Pct</th><th>True Odds</th></tr>": "") + 
-      '<tr style="background:' + colorscheme[Math.floor(Math.random() * colorscheme.length)] + '"><td width="150" align="right" style="padding-right: 5px;">' +
-        
-        rd.pct?.toFixed(2) + '</td><td width="150" align="right" style="padding-right: 5px;">' +
-        truepct.toFixed(2) + '</td><td width="150" align="right" style="padding-right: 5px;">' +
-        trueodds.toFixed(2) + '</td></tr></table>';
+      rd.runnerDataSpan.innerHTML = '<table border="1" width="240" >' +
+      (rd.runnerCount == 1 ? `<tr>
+        <th align="center" style="padding: 5px;">Target Pct</th>
+        <th align="center" style="padding: 5px;">Target Odds</th>
+        <th align="center" style="padding: 5px;">Current Pct</th>
+        </tr>` : "") + 
+      '<tr style="background:' + colorscheme[pctRounded] + '">' +
+        `<td width="80" align="right" style="padding: 5px;">${rd.targetPct?.toFixed(2)}</td>
+        <td width="80" align="right" style="padding: 5px;">${rd.targetOdds?.toFixed(2)}</td>
+        <td width="80" align="right" style="padding: 5px;">${rd.pct?.toFixed(2)}</td>
+      </tr>
+      </table>`;
     }
   });
 }
