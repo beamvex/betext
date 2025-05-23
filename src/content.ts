@@ -1,7 +1,3 @@
-import { getBetData } from "./getPriceData";
-import { updateBets } from "./updateBets";
-import { waitForElement } from "./waitforelement";
-import type { IRace } from "./interface";
 import { colorscheme } from "./colorscheme";
 
 console.log("Content script loaded");
@@ -91,16 +87,20 @@ function processRunners() {
 
     if (rd.runnerDataSpan) {
 
-      rd.runnerDataSpan.innerHTML = '<table border="1" width="240" >' +
+      const diff = (rd.pct ?? 0) - (rd.targetPct ?? 0);
+      const diffPct = (diff > 0 ? '+' : '') + diff.toFixed(2);
+      rd.runnerDataSpan.innerHTML = '<table border="1" width="320" >' +
       (rd.runnerCount == 1 ? `<tr>
         <th align="center" style="padding: 5px;">Target Pct</th>
         <th align="center" style="padding: 5px;">Target Odds</th>
         <th align="center" style="padding: 5px;">Current Pct</th>
+        <th align="center" style="padding: 5px;">Diff</th>
         </tr>` : "") + 
       '<tr style="background:' + colorscheme[pctRounded] + '">' +
         `<td width="80" align="right" style="padding: 5px;">${rd.targetPct?.toFixed(2)}</td>
         <td width="80" align="right" style="padding: 5px;">${rd.targetOdds?.toFixed(2)}</td>
         <td width="80" align="right" style="padding: 5px;">${rd.pct?.toFixed(2)}</td>
+        <td width="80" align="right" style="padding: 5px; color: ${diff > 0 ? '#ff4444' : '#44ff44'};">${diffPct}</td>
       </tr>
       </table>`;
     }
