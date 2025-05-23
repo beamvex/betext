@@ -25,6 +25,7 @@ function cycle() {
 type RunnerData = {
   runnername?: string;
   pct?: number;
+  lowestPct?: number;
   runnerCount?: number;
   runnerDataSpan?: Element;
   targetPct?: number;
@@ -61,13 +62,17 @@ function processRunners() {
     const prob = (100 / bestBackOdds).toFixed(2);
 
 
-    runnerData[runnerNameStr] = runnerData[runnerNameStr] ??{
+    runnerData[runnerNameStr] = runnerData[runnerNameStr] ?? {
       runnerDataSpan,
       runnerCount,
       runnername: runnerNameStr,
+      lowestPct: Number(prob),
     };
 
     runnerData[runnerNameStr].pct = Number(prob);
+    if ((runnerData[runnerNameStr].lowestPct ?? Infinity) > Number(prob)) {
+      runnerData[runnerNameStr].lowestPct = Number(prob);
+    }
 
     totalProb += Number(prob);
 
@@ -89,22 +94,26 @@ function processRunners() {
 
       const diff = (rd.pct ?? 0) - (rd.targetPct ?? 0);
       const diffPct = (diff > 0 ? '+' : '') + diff.toFixed(2);
-      rd.runnerDataSpan.innerHTML = '<table border="1" width="320" >' +
+      rd.runnerDataSpan.innerHTML = '<table border="1" width="480" >' +
       (rd.runnerCount == 1 ? `<tr>
         <th align="center" style="padding: 5px;">Target Pct</th>
         <th align="center" style="padding: 5px;">Target Odds</th>
         <th align="center" style="padding: 5px;">Current Pct</th>
-        <th align="center" style="padding: 5px;">Diff</th>
+        <th align="center" style="padding: 5px;">Low Pct</th>
+        <th align="center" style="padding: 5px;">Diff Low</th>
+        <th align="center" style="padding: 5px;">Diff Target</th>
         </tr>` : "") + 
-      '<tr style="background:' + colorscheme[pctRounded] + '">' +
+      '<tr style="background:' + "#efefef" + '">' +
         `<td width="80" align="right" style="padding: 5px;">${rd.targetPct?.toFixed(2)}</td>
         <td width="80" align="right" style="padding: 5px;">${rd.targetOdds?.toFixed(2)}</td>
         <td width="80" align="right" style="padding: 5px;">${rd.pct?.toFixed(2)}</td>
-        <td width="80" align="right" style="padding: 5px; color: ${diff > 0 ? '#ff4444' : '#44ff44'};">${diffPct}</td>
+        <td width="80" align="right" style="padding: 5px;">${rd.lowestPct?.toFixed(2)}</td>
+        <td width="80" align="right" style="padding: 5px; color: ${(rd.pct ?? 0) - (rd.lowestPct ?? 0) > 0 ? '#aa4444' : '#44aa44'};">${((rd.pct ?? 0) - (rd.lowestPct ?? 0)).toFixed(2)}</td>
+        <td width="80" align="right" style="padding: 5px; color: ${diff > 0 ? '#aa4444' : '#44aa44'};">${diffPct}</td>
       </tr>
       </table>`;
     }
-  });
+  }); 
 }
 
 // Create and inject the navigation bar
