@@ -1,9 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Bettor Extension",
-  "version": "0.0.7",
+  "version": "0.1.0",
   "description": "work out true odds from betting sites",
-  "devtools_page": "devtools.html",
   "background": {
     "service_worker": "dist/background.js"
   },

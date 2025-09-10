@@ -1,38 +1,28 @@
 "use strict";
 (() => {
   // src/waitforelement.ts
-  function waitForElement(selector, callback, timeoutCallback, timeoutDuration = 5e3) {
-    const currurl = window.location.href;
-    const element = document.querySelector(selector);
-    let fired = false;
-    if (element) {
-      callback(element);
-      return;
-    }
-    const observer = new MutationObserver((mutations, obs) => {
-      if (window.location.href === currurl) {
+  function waitForElement(selector, timeout = 1e4) {
+    return new Promise((resolve, reject) => {
+      const element = document.querySelector(selector);
+      if (element) {
+        resolve(element);
+        return;
+      }
+      const observer = new MutationObserver((mutations) => {
         const element2 = document.querySelector(selector);
         if (element2) {
-          fired = true;
-          timeoutId && clearTimeout(timeoutId);
-          callback(element2);
-          obs.disconnect();
-        }
-      } else {
-        obs.disconnect();
-      }
-    });
-    observer.observe(document, {
-      childList: true,
-      subtree: true
-    });
-    const timeoutId = timeoutCallback ? setTimeout(() => {
-      if (window.location.href === currurl) {
-        if (!fired) {
           observer.disconnect();
-          timeoutCallback();
+          resolve(element2);
         }
-      }
-    }, timeoutDuration) : null;
+      });
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true
+      });
+      setTimeout(() => {
+        observer.disconnect();
+        reject(new Error(`Element ${selector} not found within ${timeout}ms`));
+      }, timeout);
+    });
   }
 })();
