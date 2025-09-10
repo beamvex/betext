@@ -15,13 +15,14 @@ chrome.action.onClicked.addListener(() => {
 const injectedTabs: Record<number, boolean> = {};
 
 // Function to inject script
-function injectScript(tabId: number) {
+function injectScript(tab: chrome.tabs.Tab) {
+  const tabId = tab.id ??0 ;
   console.table(injectedTabs);
-  if (injectedTabs[tabId]) {
-    console.log("Script already injected for tab", tabId);
+  if (injectedTabs[tabId!]) {
+    console.log("Script already injected for tab", tab.id);
     return;
   }
-  injectedTabs[tabId] = true;
+  injectedTabs[tabId!] = true;
 console.log("Injecting script for tab", tabId);
   chrome.scripting.executeScript({
     target: { tabId: tabId },
@@ -33,6 +34,6 @@ console.log("Injecting script for tab", tabId);
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
   console.log("Tab updated:", tabId, changeInfo.status, tab.url);
   if (changeInfo.status === "complete" && tab.url?.includes("betfair.com/exchange")) {
-    injectScript(tabId);
+    injectScript(tab);
   }
 });
