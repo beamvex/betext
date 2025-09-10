@@ -11,8 +11,13 @@
   });
   var injectedTabs = {};
   function injectScript(tabId) {
-    if (injectedTabs[tabId]) return;
-    injectedTabs[tabId] = false;
+    console.table(injectedTabs);
+    if (injectedTabs[tabId]) {
+      console.log("Script already injected for tab", tabId);
+      return;
+    }
+    injectedTabs[tabId] = true;
+    console.log("Injecting script for tab", tabId);
     chrome.scripting.executeScript({
       target: { tabId },
       files: ["dist/content.js"]

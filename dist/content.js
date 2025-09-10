@@ -28,21 +28,31 @@
 
   // src/content.ts
   console.log("Content script loaded");
-  var consolediv = document.createElement("div");
-  consolediv.style.width = "100%";
-  consolediv.style.border = "none";
-  consolediv.style.height = "60px";
-  consolediv.style.backgroundColor = "#f0f0f0";
-  consolediv.innerHTML = "<h1>Console</h1>";
-  waitForElement("div.right-side-column").then((rightSideColumn) => {
-    rightSideColumn.appendChild(consolediv);
-    console.log("Frame injected into div.right-side-column");
-  }).catch((error) => {
-    console.warn(
-      "div.right-side-column not found, falling back to document.body:",
-      error.message
-    );
-    document.body.appendChild(consolediv);
-  });
+  var consolediv = document.getElementById("consolediv");
+  if (!consolediv) {
+    consolediv = createConsole();
+    waitForElement("div.right-side-column").then((rightSideColumn) => {
+      rightSideColumn.appendChild(consolediv);
+      console.log("Frame injected into div.right-side-column");
+    }).catch((error) => {
+      console.warn(
+        "div.right-side-column not found, falling back to document.body:",
+        error.message
+      );
+      document.body.appendChild(consolediv);
+    });
+  } else {
+    console.log("Console already exists, skipping creation");
+  }
   console.log("Content script injected on", window.location.href);
+  function createConsole() {
+    const consolediv2 = document.createElement("div");
+    consolediv2.id = "consolediv";
+    consolediv2.style.width = "100%";
+    consolediv2.style.border = "none";
+    consolediv2.style.height = "60px";
+    consolediv2.style.backgroundColor = "#f0f0f0";
+    consolediv2.innerHTML = "<h1>Console</h1>";
+    return consolediv2;
+  }
 })();

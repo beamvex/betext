@@ -16,9 +16,13 @@ const injectedTabs: Record<number, boolean> = {};
 
 // Function to inject script
 function injectScript(tabId: number) {
-  if (injectedTabs[tabId]) return;
-  injectedTabs[tabId] = false;
-
+  console.table(injectedTabs);
+  if (injectedTabs[tabId]) {
+    console.log("Script already injected for tab", tabId);
+    return;
+  }
+  injectedTabs[tabId] = true;
+console.log("Injecting script for tab", tabId);
   chrome.scripting.executeScript({
     target: { tabId: tabId },
     files: ["dist/content.js"]
