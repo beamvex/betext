@@ -17,7 +17,7 @@
       console.log("Script already injected for tab", tab.id);
       return;
     }
-    injectedTabs[tabId] = true;
+    injectedTabs[tabId] = false;
     console.log("Injecting script for tab", tabId);
     chrome.scripting.executeScript({
       target: { tabId },
@@ -27,7 +27,13 @@
   chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
     console.log("Tab updated:", tabId, changeInfo.status, tab.url);
     if (changeInfo.status === "complete" && tab.url?.includes("betfair.com/exchange")) {
-      injectScript(tab);
+      setTimeout(() => {
+        chrome.tabs.get(tabId, (currentTab) => {
+          if (currentTab.url?.includes("betfair.com/exchange")) {
+            injectScript(currentTab);
+          }
+        });
+      }, 1e3);
     }
   });
 })();

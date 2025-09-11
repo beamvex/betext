@@ -24,15 +24,14 @@ function processRunners() {
   console.log("Process runners");
 }
 
-
 // Check if console already exists
 let consolediv = document.getElementById("consolediv");
 if (!consolediv) {
+  console.log("console not found going to create it");
   consolediv = createConsole();
 
   waitForElement("div.right-side-column")
     .then((rightSideColumn) => {
-      
       rightSideColumn.appendChild(consolediv!);
       console.log("Frame injected into div.right-side-column");
     })
@@ -61,4 +60,3 @@ function createConsole() {
   consolediv.innerHTML = "<h1>Console</h1>";
   return consolediv;
 }
-
