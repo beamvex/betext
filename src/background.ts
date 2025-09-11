@@ -12,7 +12,7 @@ chrome.action.onClicked.addListener(() => {
 });
 
 // Track which tabs have had scripts injected
-const injectedTabs: Record<number, boolean> = {};
+const injectedTabs: Record<number, chrome.tabs.Tab> = {};
 
 // Function to inject script
 function injectScript(tab: chrome.tabs.Tab) {
@@ -22,7 +22,7 @@ function injectScript(tab: chrome.tabs.Tab) {
     console.log("Script already injected for tab", tab.id);
     return;
   }
-  injectedTabs[tabId!] = false;
+  injectedTabs[tabId!] = tab;
   console.log("Injecting script for tab", tabId);
   chrome.scripting
     .executeScript({
@@ -50,3 +50,18 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
     }, 1000); // Wait 1 second after "complete" status
   }
 });
+
+chrome.tabs.onRemoved.addListener((tabId) => {
+  delete injectedTabs[tabId];
+});
+
+const timerId = setInterval(async () => {
+  for (const tabId of Object.entries(injectedTabs)) {
+    await chrome.scripting
+      .executeScript({
+        target: { tabId: tabId[1].id! },
+        files: ["dist/timer.js"],
+      })
+      .catch((err) => console.error("Script injection failed:", err));
+  }
+}, 1000);

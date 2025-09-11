@@ -49,7 +49,7 @@ async function createConsole() {
   consolediv.style.bottom = "20px";
   consolediv.style.zIndex = "1";
   consolediv.style.overflow = "hidden";
-  consolediv.style.opacity = "0.5";
+  consolediv.style.opacity = "0.75";
 
   try {
     const response = await fetch(chrome.runtime.getURL("console.html"));

@@ -23,7 +23,7 @@
     consolediv2.style.bottom = "20px";
     consolediv2.style.zIndex = "1";
     consolediv2.style.overflow = "hidden";
-    consolediv2.style.opacity = "0.5";
+    consolediv2.style.opacity = "0.75";
     try {
       const response = await fetch(chrome.runtime.getURL("console.html"));
       const htmlContent = await response.text();

@@ -17,7 +17,7 @@
       console.log("Script already injected for tab", tab.id);
       return;
     }
-    injectedTabs[tabId] = false;
+    injectedTabs[tabId] = tab;
     console.log("Injecting script for tab", tabId);
     chrome.scripting.executeScript({
       target: { tabId },
@@ -36,4 +36,15 @@
       }, 1e3);
     }
   });
+  chrome.tabs.onRemoved.addListener((tabId) => {
+    delete injectedTabs[tabId];
+  });
+  var timerId = setInterval(async () => {
+    for (const tabId of Object.entries(injectedTabs)) {
+      await chrome.scripting.executeScript({
+        target: { tabId: tabId[1].id },
+        files: ["dist/timer.js"]
+      }).catch((err) => console.error("Script injection failed:", err));
+    }
+  }, 1e3);
 })();
