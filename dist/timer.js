@@ -1,24 +1,49 @@
 "use strict";
 (() => {
   // src/timer.ts
-  var consoleoutput = document.getElementById("console-output");
-  if (!consoleoutput) {
-    console.log("console not found");
-  } else {
-    consoleoutput.innerHTML = "Timer script injected on " + window.location.href + " at " + (/* @__PURE__ */ new Date()).toLocaleString() + "<br>";
-    const runners = Array.from(document.querySelectorAll("tr.runner-line"));
-    consoleoutput.innerHTML += "Found " + runners.length + " runners<br>";
-    let outtable = "<table>";
-    for (const runner of runners) {
-      const runnername = runner.querySelector("h3.runner-name");
-      const buttons = Array.from(runner.querySelectorAll("ours-price-button"));
-      const backButton = buttons[2];
-      const layButton = buttons[3];
-      const backLabels = Array.from(backButton.querySelectorAll("label"));
-      const layLabels = Array.from(layButton.querySelectorAll("label"));
-      outtable += "<tr><td>" + runnername?.textContent + "</td><td>" + backLabels[0].textContent + "</td><td>" + layLabels[0].textContent + "</td></tr>";
+  (() => {
+    let consoleoutput = document.getElementById("console-output");
+    if (!consoleoutput) {
+      console.log("console not found");
+    } else {
+      consoleoutput.innerHTML = "Timer script injected on " + window.location.href + " at " + (/* @__PURE__ */ new Date()).toLocaleString() + "<br>";
+      const runnerData = [];
+      const runners = Array.from(document.querySelectorAll("tr.runner-line"));
+      consoleoutput.innerHTML += "Found " + runners.length + " runners<br>";
+      let outtable = "<table>";
+      for (const [index, runner] of runners.entries()) {
+        const runnername = runner.querySelector("h3.runner-name");
+        const buttons = Array.from(runner.querySelectorAll("ours-price-button"));
+        if (buttons.length < 4) {
+          continue;
+        }
+        runnerData.push({
+          name: runnername?.textContent,
+          backPrice: buttons[2].querySelector("label")?.textContent,
+          layPrice: buttons[3].querySelector("label")?.textContent,
+          runner,
+          backButton: buttons[2],
+          layButton: buttons[3]
+        });
+      }
+      runnerData.forEach((runner) => {
+        outtable += "<tr><td>" + runner.name + "</td><td>" + runner.backPrice + "</td><td>" + runner.layPrice + "</td></tr>";
+      });
+      outtable += "</table>";
+      consoleoutput.innerHTML += outtable;
     }
-    outtable += "</table>";
-    consoleoutput.innerHTML += outtable;
-  }
+    function pressTheButton(button) {
+      const actualButton = button.querySelector("button");
+      if (actualButton?.getAttribute("is-pressed") !== "true") {
+        const clickEvent = new MouseEvent("click", {
+          view: window,
+          bubbles: true,
+          cancelable: true,
+          clientX: 0,
+          clientY: 0
+        });
+        actualButton?.dispatchEvent(clickEvent);
+      }
+    }
+  })();
 })();
