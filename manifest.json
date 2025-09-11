@@ -13,6 +13,12 @@
     "128": "icons/icon128.png"
   },
   "host_permissions": ["https://www.betfair.com/*"],
+  "web_accessible_resources": [
+    {
+      "resources": ["console.html"],
+      "matches": ["https://www.betfair.com/*"]
+    }
+  ],
   "action": {
     "default_title": "Open Betfair Exchange"
   }

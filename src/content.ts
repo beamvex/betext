@@ -28,9 +28,9 @@ function processRunners() {
 let consolediv = document.getElementById("consolediv");
 if (!consolediv) {
   console.log("console not found going to create it");
-  consolediv = createConsole();
-
-  document.body.appendChild(consolediv!);
+  createConsole().then((newConsolediv) => {
+    document.body.appendChild(newConsolediv);
+  });
 } else {
   console.log("Console already exists, skipping creation");
 }
@@ -38,7 +38,7 @@ if (!consolediv) {
 // Code to be executed on the page
 console.log("Content script injected on", window.location.href);
 
-function createConsole() {
+async function createConsole() {
   const consolediv = document.createElement("div");
   consolediv.id = "consolediv";
   consolediv.style.width = "100%";
@@ -46,9 +46,19 @@ function createConsole() {
   consolediv.style.height = "260px";
   consolediv.style.backgroundColor = "#0f0f0f";
   consolediv.style.position = "fixed";
-  consolediv.style.bottom = "60px";
+  consolediv.style.bottom = "20px";
   consolediv.style.zIndex = "1";
+  consolediv.style.overflow = "hidden";
+  consolediv.style.opacity = "0.5";
 
-  consolediv.innerHTML = "<h1>Console</h1>";
+  try {
+    const response = await fetch(chrome.runtime.getURL("console.html"));
+    const htmlContent = await response.text();
+    consolediv.innerHTML = htmlContent;
+  } catch (error) {
+    console.error("Failed to load console.html:", error);
+    consolediv.innerHTML = "<h1>Console (fallback)</h1>";
+  }
+
   return consolediv;
 }
