@@ -30,18 +30,7 @@ if (!consolediv) {
   console.log("console not found going to create it");
   consolediv = createConsole();
 
-  waitForElement("div.right-side-column")
-    .then((rightSideColumn) => {
-      rightSideColumn.appendChild(consolediv!);
-      console.log("Frame injected into div.right-side-column");
-    })
-    .catch((error) => {
-      console.warn(
-        "div.right-side-column not found, falling back to document.body:",
-        error.message
-      );
-      document.body.appendChild(consolediv!);
-    });
+  document.body.appendChild(consolediv!);
 } else {
   console.log("Console already exists, skipping creation");
 }
@@ -54,8 +43,11 @@ function createConsole() {
   consolediv.id = "consolediv";
   consolediv.style.width = "100%";
   consolediv.style.border = "none";
-  consolediv.style.height = "60px";
-  consolediv.style.backgroundColor = "#f0f0f0";
+  consolediv.style.height = "260px";
+  consolediv.style.backgroundColor = "#0f0f0f";
+  consolediv.style.position = "fixed";
+  consolediv.style.bottom = "60px";
+  consolediv.style.zIndex = "1";
 
   consolediv.innerHTML = "<h1>Console</h1>";
   return consolediv;
