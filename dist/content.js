@@ -15,14 +15,15 @@
   async function createConsole() {
     const consolediv2 = document.createElement("div");
     consolediv2.id = "consolediv";
-    consolediv2.style.width = "100%";
+    consolediv2.style.width = "800px";
     consolediv2.style.border = "none";
-    consolediv2.style.height = "260px";
     consolediv2.style.backgroundColor = "#0f0f0f";
     consolediv2.style.position = "fixed";
+    consolediv2.style.right = "0px";
+    consolediv2.style.top = "600px";
     consolediv2.style.bottom = "20px";
-    consolediv2.style.zIndex = "1";
-    consolediv2.style.overflow = "hidden";
+    consolediv2.style.zIndex = "1000";
+    consolediv2.style.overflow = "auto";
     consolediv2.style.opacity = "0.75";
     try {
       const response = await fetch(chrome.runtime.getURL("console.html"));

@@ -41,14 +41,16 @@ console.log("Content script injected on", window.location.href);
 async function createConsole() {
   const consolediv = document.createElement("div");
   consolediv.id = "consolediv";
-  consolediv.style.width = "100%";
+  consolediv.style.width = "800px";
   consolediv.style.border = "none";
-  consolediv.style.height = "260px";
+  //consolediv.style.height = "100vh";
   consolediv.style.backgroundColor = "#0f0f0f";
   consolediv.style.position = "fixed";
+  consolediv.style.right = "0px";
+  consolediv.style.top = "600px";
   consolediv.style.bottom = "20px";
-  consolediv.style.zIndex = "1";
-  consolediv.style.overflow = "hidden";
+  consolediv.style.zIndex = "1000";
+  consolediv.style.overflow = "auto";
   consolediv.style.opacity = "0.75";
 
   try {
