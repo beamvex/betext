@@ -36,7 +36,7 @@
         lowestMidPrice = index;
       }      
 
-      
+
       runnerData.push({
         name: runnername?.textContent,
         midPrice,
@@ -67,13 +67,23 @@
 
     consoleoutput.innerHTML += "Lowest mid price: " + runnerData[lowestMidPrice]?.name + " " + runnerData[lowestMidPrice]?.backPrice + " " + runnerData[lowestMidPrice]?.layPrice + " " + runnerData[lowestMidPrice]?.midPrice;
 
-    pressTheButton(runnerData[lowestMidPrice]?.backButton);
-    pressTheButton(runnerData[lowestMidPrice]?.layButton);
+    for (const [index, runner] of runnerData.entries()) {
+      if (index === lowestMidPrice) {
+        pressTheButton(runner.backButton);
+        pressTheButton(runner.layButton);
+      } else {
+        pressTheButton(runner.backButton, false);
+        pressTheButton(runner.layButton, false);
+      }
+    }  
+
+    
   }
 
-  function pressTheButton(button: Element) {
+  function pressTheButton(button: Element, shouldPress: boolean = true) {
     const actualButton = button.querySelector("button");
-    if (actualButton?.getAttribute("is-pressed") !== "true") {
+    const isPressed = actualButton?.getAttribute("is-pressed");
+    if ((shouldPress && isPressed !== "true") || (!shouldPress && isPressed === "true")) {
       // Simulate proper mouse click with events
       const clickEvent = new MouseEvent("click", {
         view: window,
