@@ -125,7 +125,7 @@ let consolediv = document.getElementById("consolediv");
     }  
 
     
-  }
+  
 
   function pressTheButton(button: Element, shouldPress: boolean = true) {
     const actualButton = button.querySelector("button");
@@ -141,5 +141,7 @@ let consolediv = document.getElementById("consolediv");
       });
       actualButton?.dispatchEvent(clickEvent);
     }
-  
-})();
+
+  }
+}  
+)();

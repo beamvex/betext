@@ -13,10 +13,6 @@
   function injectScript(tab) {
     const tabId = tab.id ?? 0;
     console.table(injectedTabs);
-    if (injectedTabs[tabId]) {
-      console.log("Script already injected for tab", tab.id);
-      return;
-    }
     injectedTabs[tabId] = tab;
     console.log("Injecting script for tab", tabId);
     chrome.scripting.executeScript({
