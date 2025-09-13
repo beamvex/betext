@@ -2,6 +2,7 @@
 (() => {
   // src/timer.ts
   (() => {
+    console.clear();
     let consolediv = document.getElementById("consolediv");
     if (!consolediv) {
       console.log("console not found going to create it");
@@ -83,6 +84,7 @@
         pressTheButton(runner.layButton, false);
       }
     }
+    updateBets(runnerData);
     function pressTheButton(button, shouldPress = true) {
       const actualButton = button.querySelector("button");
       const isPressed = actualButton?.getAttribute("is-pressed");
@@ -95,6 +97,65 @@
           clientY: 0
         });
         actualButton?.dispatchEvent(clickEvent);
+      }
+    }
+    function simulateTyping(inputElement, text) {
+      inputElement.value = "";
+      inputElement.focus();
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        inputElement.value += char;
+        const inputEvent = new Event("input", {
+          bubbles: true,
+          cancelable: true
+        });
+        inputElement.dispatchEvent(inputEvent);
+        if (i === text.length - 1) {
+          const changeEvent = new Event("change", {
+            bubbles: true,
+            cancelable: true
+          });
+          inputElement.dispatchEvent(changeEvent);
+        }
+      }
+      inputElement.blur();
+    }
+    function updateBets(runnersData) {
+      const potbacks = Array.from(
+        document.querySelectorAll("section.betslip__potential-bet--back")
+      );
+      const potlays = Array.from(
+        document.querySelectorAll("section.betslip__potential-bet--lay")
+      );
+      for (const potbet of potbacks) {
+        const name = potbet.querySelector("span");
+        const runnerData2 = runnersData.find(
+          (rd) => rd.name === name?.textContent
+        );
+        console.log(name?.textContent);
+        const inputs = Array.from(potbet.querySelectorAll("input"));
+        console.log(inputs[0].value, inputs[1].value);
+        if (runnerData2?.layPrice !== Number(inputs[0].value)) {
+          simulateTyping(inputs[0], String(runnerData2?.layPrice));
+        }
+        if (inputs[1].value !== "2") {
+          simulateTyping(inputs[1], "2");
+        }
+      }
+      for (const potbet of potlays) {
+        const name = potbet.querySelector("span");
+        const runnerData2 = runnersData.find(
+          (rd) => rd.name === name?.textContent
+        );
+        console.log(name?.textContent);
+        const inputs = Array.from(potbet.querySelectorAll("input"));
+        console.log(inputs[0].value, inputs[1].value);
+        if (runnerData2?.backPrice !== Number(inputs[0].value)) {
+          simulateTyping(inputs[0], String(runnerData2?.backPrice));
+        }
+        if (inputs[1].value !== "2") {
+          simulateTyping(inputs[1], "2");
+        }
       }
     }
   })();
